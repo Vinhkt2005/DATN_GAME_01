@@ -29,8 +29,13 @@
   </script>
 </head>
 <body class="bg-brand-bg text-brand-white" data-page="profile">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-surface focus:border focus:border-white/10">Bỏ qua tới nội dung chính</a>
   <div data-component="header"></div>
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10" x-cloak>
+    <div aria-live="polite" class="sr-only" id="profile-announcer"></div>
+    <noscript>
+      <div class="rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-300 text-sm p-3">Một số tính năng (mask số điện thoại, toast) cần JavaScript để hoạt động.</div>
+    </noscript>
     <div data-component="breadcrumbs" data-trail='[{"href":"profile.html","label":"Hồ sơ"}]'></div>
     <section class="grid lg:grid-cols-[320px_1fr] gap-10">
       <aside class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-6">
@@ -117,7 +122,7 @@
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
-  <script defer src="assets/js/mock-data.js"></script>
+  
   <script defer src="assets/js/components.js"></script>
   <script defer src="assets/js/cart.js"></script>
   <script defer src="assets/js/forms.js"></script>

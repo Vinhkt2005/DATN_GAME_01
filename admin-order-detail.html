@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị — Chi tiết đơn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-brand-bg text-brand-white" data-page="admin">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div data-component="breadcrumbs" data-trail='[{"href":"admin.html","label":"Quản trị"},{"href":"admin-orders.html","label":"Đơn hàng"},{"href":"admin-order-detail.html","label":"Chi tiết đơn"}]'></div>
+    <section class="grid lg:grid-cols-[260px_1fr] gap-8">
+      <aside class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
+        <h2 class="text-lg font-semibold">Bảng điều khiển</h2>
+        <nav class="space-y-2 text-sm">
+          <a href="admin.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Tổng quan</a>
+          <a href="admin-orders.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/70 border border-brand-red/40">Đơn hàng</a>
+          <a href="admin-products.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Sản phẩm</a>
+          <a href="admin-users.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Người dùng</a>
+          <a href="admin-coupons.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Mã giảm giá</a>
+          <a href="admin-categories.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Danh mục/Thẻ</a>
+          <a href="admin-banners.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Banners/Media</a>
+          <a href="admin-reviews.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Đánh giá & Hỏi đáp</a>
+          <a href="admin-support.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hỗ trợ (Tickets)</a>
+          <a href="admin-wallet.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Ví & Giao dịch</a>
+          <a href="admin-refunds.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hoàn tiền/Payouts</a>
+          <a href="admin-risk.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Rủi ro/Fraud</a>
+          <a href="admin-settings.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Cấu hình</a>
+          <a href="admin-system.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hệ thống/Health</a>
+          <a href="admin-audit.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Nhật ký/Audit</a>
+        </nav>
+      </aside>
+      <section class="space-y-6">
+        <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-xl font-semibold">Đơn DM-20251001-001</h1>
+              <p class="text-xs text-brand-gray">Ngày tạo: 01/10/2025 • Cập nhật: 01/10/2025 09:12</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-2xl text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30">● processing</span>
+              <button class="px-3 py-2 rounded-2xl border border-white/10 text-xs">Đánh dấu completed</button>
+              <button class="px-3 py-2 rounded-2xl border border-white/10 text-xs">Hoàn tiền</button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4 space-y-2">
+              <p class="text-brand-gray text-xs">Khách hàng</p>
+              <p class="font-semibold">U-002 — bob@example.com</p>
+              <p class="text-brand-gray">Tên: Bob</p>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4 space-y-2">
+              <p class="text-brand-gray text-xs">Thanh toán</p>
+              <p>Phương thức: QR • Mã tham chiếu: PAY-123456</p>
+              <p>Số tiền: <span class="font-semibold">1.290.000₫</span></p>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4 space-y-2">
+              <p class="text-brand-gray text-xs">Coupon</p>
+              <p>Mã: <span class="font-semibold">NEW10</span> • Giảm: 10%</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+            <p class="text-sm font-semibold mb-3">Sản phẩm</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-left text-brand-gray">
+                    <th class="py-2">ID</th>
+                    <th class="py-2">Tên</th>
+                    <th class="py-2">Nền tảng</th>
+                    <th class="py-2">Giá</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>SP-001</td>
+                    <td>Acc Liên Minh Huyền Thoại - Rank Bạch Kim</td>
+                    <td><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-2xl text-xs bg-sky-500/10 text-sky-300 border border-sky-500/30">Riot</span></td>
+                    <td>1.290.000₫</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <p class="text-sm font-semibold mb-3">Lịch sử / Timeline</p>
+              <ul class="space-y-2 text-sm">
+                <li class="rounded border border-white/10 px-3 py-2">01/10/2025 08:10 — Đặt hàng</li>
+                <li class="rounded border border-white/10 px-3 py-2">01/10/2025 08:12 — Thanh toán thành công</li>
+                <li class="rounded border border-white/10 px-3 py-2">01/10/2025 08:30 — Bàn giao tài khoản</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <p class="text-sm font-semibold mb-3">Ghi chú nội bộ</p>
+              <textarea class="w-full bg-brand-surface/60 border border-white/10 rounded-2xl px-3 py-2 text-sm" rows="6" placeholder="Ghi chú chỉ nội bộ, không hiển thị cho khách"></textarea>
+              <div class="mt-3 flex items-center gap-2">
+                <button class="px-3 py-2 rounded-2xl border border-white/10 text-xs">Lưu ghi chú</button>
+                <button class="px-3 py-2 rounded-2xl border border-white/10 text-xs">In hóa đơn</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+  <a href="admin-orders.html" class="fixed bottom-6 right-6 px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow z-40">Về danh sách đơn</a>
+  <div data-component="footer"></div>
+  <script defer src="assets/js/components.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>
+
+

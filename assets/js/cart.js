@@ -50,6 +50,10 @@
     }
   };
 
+  const focusableSelectors = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let lastFocusedElement = null;
+  let trapHandler = null;
+
   function render() {
     const countEl = document.getElementById('cart-count');
     if (countEl) {
@@ -61,21 +65,21 @@
       if (!state.items.length) {
         list.innerHTML = '<div class="p-6 text-sm text-brand-gray">Giỏ hàng của bạn đang trống. Hãy khám phá danh mục hấp dẫn!</div>';
       } else {
-        list.innerHTML = state.items.map(item => `
+         list.innerHTML = state.items.map(item => `
           <div class="flex gap-4 p-4">
-            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-2xl object-cover"/>
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-2xl object-cover" loading="lazy" decoding="async" width="128" height="128"/>
             <div class="flex-1">
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <p class="text-sm font-semibold">${item.name}</p>
                   <p class="text-xs text-brand-gray">${uiHelpers.formatPrice(item.price)}</p>
                 </div>
-                <button class="text-xs text-brand-gray hover:text-brand-red" data-remove="${item.id}">Xóa</button>
+                <button class="text-xs text-brand-gray hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" data-remove="${item.id}">Xóa</button>
               </div>
               <div class="flex items-center gap-3 mt-3">
-                <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center" data-qty="-1" data-id="${item.id}">-</button>
-                <span class="text-sm">${item.quantity}</span>
-                <button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center" data-qty="1" data-id="${item.id}">+</button>
+                <button class="w-[44px] h-[44px] rounded-full border border-white/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black touch-target" data-qty="-1" data-id="${item.id}" aria-label="Giảm số lượng">-</button>
+                <span class="text-sm" aria-live="polite">${item.quantity}</span>
+                <button class="w-[44px] h-[44px] rounded-full border border-white/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black touch-target" data-qty="1" data-id="${item.id}" aria-label="Tăng số lượng">+</button>
               </div>
             </div>
           </div>
@@ -86,7 +90,9 @@
     if (subtotalEl) {
       subtotalEl.textContent = uiHelpers.formatPrice(state.subtotal());
     }
-    lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
     document.dispatchEvent(new CustomEvent('cart:updated'));
   }
 
@@ -107,7 +113,27 @@
       const addBtn = event.target.closest('[data-add-to-cart]');
       if (addBtn) {
         const productId = addBtn.getAttribute('data-add-to-cart');
-        const product = window.mockData.featuredProducts.find(item => item.id === productId) || window.mockData.flashSale.products.find(item => item.id === productId);
+        let product = null;
+        // Prefer embedded JSON if provided on the button or its parent card
+        const jsonAttr = addBtn.getAttribute('data-product-json') || addBtn.closest('[data-product-json]')?.getAttribute('data-product-json');
+        if (jsonAttr) {
+          try {
+            product = JSON.parse(jsonAttr);
+          } catch {}
+        }
+        // Fallback to mockData lookup if available
+        if (!product && window.mockData) {
+          const listA = Array.isArray(window.mockData.featuredProducts) ? window.mockData.featuredProducts : [];
+          const listB = window.mockData.flashSale && Array.isArray(window.mockData.flashSale.products) ? window.mockData.flashSale.products : [];
+          product = listA.find(item => item.id === productId) || listB.find(item => item.id === productId) || null;
+        }
+        // Fallback to button data-* fields
+        if (!product) {
+          const name = addBtn.getAttribute('data-name') || 'Sản phẩm';
+          const price = Number(addBtn.getAttribute('data-price') || 0);
+          const image = addBtn.getAttribute('data-image') || '';
+          product = { id: productId, name, price, image, quantity: 1 };
+        }
         if (product) {
           state.addItem({ ...product });
         }
@@ -115,7 +141,7 @@
       if (event.target.closest('#open-cart')) {
         openCart();
       }
-      if (event.target.matches('#close-cart') || event.target.closest('#close-cart')) {
+       if (event.target.matches('#close-cart') || event.target.closest('#close-cart')) {
         closeCart();
       }
     });
@@ -125,8 +151,13 @@
       overlay.addEventListener('click', closeCart);
     }
 
-    document.addEventListener('keyup', event => {
-      if (event.key === 'Escape') closeCart();
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        const drawer = document.getElementById('mini-cart');
+        if (drawer && !drawer.classList.contains('translate-x-full')) {
+          closeCart();
+        }
+      }
     });
 
     document.addEventListener('components:ready', () => {
@@ -135,15 +166,72 @@
   }
 
   function openCart() {
-    document.getElementById('mini-cart').classList.remove('translate-x-full');
-    document.getElementById('mini-cart-overlay').classList.remove('hidden');
+    const drawer = document.getElementById('mini-cart');
+    const overlay = document.getElementById('mini-cart-overlay');
+    const trigger = document.getElementById('open-cart');
+    if (!drawer || !overlay) return;
+    lastFocusedElement = document.activeElement;
+    drawer.classList.remove('translate-x-full');
+    drawer.setAttribute('aria-hidden', 'false');
+    overlay.classList.remove('hidden');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    trapFocus(drawer);
   }
 
   function closeCart() {
-    document.getElementById('mini-cart').classList.add('translate-x-full');
-    document.getElementById('mini-cart-overlay').classList.add('hidden');
+    const drawer = document.getElementById('mini-cart');
+    const overlay = document.getElementById('mini-cart-overlay');
+    const trigger = document.getElementById('open-cart');
+    if (!drawer || !overlay) return;
+    drawer.classList.add('translate-x-full');
+    drawer.setAttribute('aria-hidden', 'true');
+    overlay.classList.add('hidden');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (trapHandler) {
+      document.removeEventListener('keydown', trapHandler);
+      trapHandler = null;
+    }
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+      lastFocusedElement = null;
+    } else if (trigger) {
+      trigger.focus();
+    }
   }
 
+  function trapFocus(container) {
+    const focusable = Array.from(container.querySelectorAll(focusableSelectors));
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    trapHandler = event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeCart();
+        return;
+      }
+      if (event.key === 'Tab') {
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', trapHandler);
+    first.focus();
+  }
+  
   window.cartState = state;
   window.openCart = openCart;
   window.closeCart = closeCart;

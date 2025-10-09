@@ -29,8 +29,13 @@
   </script>
 </head>
 <body class="bg-brand-bg text-brand-white" data-page="support">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-surface focus:border focus:border-white/10">Bỏ qua tới nội dung chính</a>
   <div data-component="header"></div>
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+  <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div aria-live="polite" class="sr-only" id="support-announcer"></div>
+    <noscript>
+      <div class="rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-300 text-sm p-3">Trang này dùng JavaScript cho các phần động. Vui lòng bật JavaScript.</div>
+    </noscript>
     <div data-component="breadcrumbs" data-trail='[{"href":"support.html","label":"Hỗ trợ"}]'></div>
     <header class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
       <h1 class="text-3xl font-bold">Trung tâm hỗ trợ</h1>
@@ -40,30 +45,78 @@
       <div class="space-y-6">
         <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
           <h2 class="text-xl font-semibold">Kênh hỗ trợ nhanh</h2>
-          <div id="support-channels" class="grid gap-4 sm:grid-cols-2"></div>
+          <div id="support-channels" class="grid gap-4 sm:grid-cols-2">
+            <a class="rounded-2xl border border-white/10 bg-black/30 p-4 flex items-center justify-between hover:border-white/20" href="#">
+              <div>
+                <div class="font-medium">Live Chat</div>
+                <div class="text-xs text-brand-gray">Hỗ trợ 24/7</div>
+              </div>
+              <i data-lucide="message-circle"></i>
+            </a>
+            <a class="rounded-2xl border border-white/10 bg-black/30 p-4 flex items-center justify-between hover:border-white/20" href="#">
+              <div>
+                <div class="font-medium">Discord</div>
+                <div class="text-xs text-brand-gray">Cộng đồng 18.500 thành viên</div>
+              </div>
+              <i data-lucide="discord"></i>
+            </a>
+            <a class="rounded-2xl border border-white/10 bg-black/30 p-4 flex items-center justify-between hover:border-white/20" href="#">
+              <div>
+                <div class="font-medium">Hotline</div>
+                <div class="text-xs text-brand-gray">0961 123 456</div>
+              </div>
+              <i data-lucide="phone"></i>
+            </a>
+          </div>
         </article>
         <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
           <h2 class="text-xl font-semibold">Câu hỏi thường gặp</h2>
-          <div id="support-faqs" class="space-y-4"></div>
+          <div id="support-faqs" class="space-y-2" role="tablist" aria-label="FAQ">
+            <div class="rounded-xl border border-white/10 bg-black/30">
+              <button class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 rounded-xl" aria-expanded="false" aria-controls="faq-1" role="tab">
+                <span class="font-medium">Thanh toán thế nào?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </button>
+              <div id="faq-1" role="region" class="px-4 pb-4 text-sm text-brand-gray">
+                <p>Bạn có thể thanh toán qua QR, ví điện tử, thẻ quốc tế.</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/30">
+              <button class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 rounded-xl" aria-expanded="false" aria-controls="faq-2" role="tab">
+                <span class="font-medium">Bảo hành bao lâu?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </button>
+              <div id="faq-2" role="region" class="px-4 pb-4 text-sm text-brand-gray">
+                <p>7-30 ngày tuỳ sản phẩm.</p>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
       <aside class="space-y-6">
         <section class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
           <h2 class="text-xl font-semibold">Gửi ticket</h2>
-          <form class="space-y-4 text-sm" onsubmit="showToast('Ticket đã được ghi nhận (mô phỏng).', 'success'); return false;">
+          <form class="space-y-4 text-sm" onsubmit="showToast('Ticket đã được ghi nhận (mô phỏng).', 'success'); return false;" novalidate>
             <div>
-              <label class="block text-xs text-brand-gray mb-2">Email</label>
-              <input type="email" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3" placeholder="ban@darkmarket.gg" required />
+              <label for="ticket-email" class="block text-xs text-brand-gray mb-2">Email</label>
+              <input id="ticket-email" name="email" type="email" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3 focus-visible:ring-2 focus-visible:ring-brand-red" placeholder="ban@darkmarket.gg" required aria-describedby="ticket-email-help" />
+              <p id="ticket-email-help" class="text-xs text-brand-gray mt-1">Chúng tôi sẽ liên hệ qua email này.</p>
             </div>
             <div>
-              <label class="block text-xs text-brand-gray mb-2">Chủ đề</label>
-              <input type="text" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3" placeholder="Hỗ trợ đổi thông tin" />
+              <label for="ticket-subject" class="block text-xs text-brand-gray mb-2">Chủ đề</label>
+              <input id="ticket-subject" name="subject" type="text" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3 focus-visible:ring-2 focus-visible:ring-brand-red" placeholder="Hỗ trợ đổi thông tin" required />
             </div>
             <div>
-              <label class="block text-xs text-brand-gray mb-2">Nội dung</label>
-              <textarea rows="4" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3" placeholder="Mô tả chi tiết vấn đề"></textarea>
+              <label for="ticket-body" class="block text-xs text-brand-gray mb-2">Nội dung</label>
+              <textarea id="ticket-body" name="body" rows="4" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3 focus-visible:ring-2 focus-visible:ring-brand-red" placeholder="Mô tả chi tiết vấn đề" required minlength="10"></textarea>
             </div>
-            <button class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black font-semibold">Gửi yêu cầu</button>
+            <div class="flex items-center justify-between">
+              <label class="inline-flex items-center gap-2 text-xs text-brand-gray">
+                <input type="checkbox" class="accent-brand-red" required />
+                Tôi đồng ý với Chính sách xử lý dữ liệu
+              </label>
+              <button class="px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black font-semibold">Gửi yêu cầu</button>
+            </div>
           </form>
         </section>
         <section class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-3">
@@ -90,7 +143,7 @@
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
-  <script defer src="assets/js/mock-data.js"></script>
+  
   <script defer src="assets/js/components.js"></script>
   <script defer src="assets/js/cart.js"></script>
   <script defer src="assets/js/forms.js"></script>

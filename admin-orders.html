@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị — Đơn hàng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-brand-bg text-brand-white" data-page="admin">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div data-component="breadcrumbs" data-trail='[{"href":"admin.html","label":"Quản trị"}]'></div>
+    <section class="grid lg:grid-cols-[260px_1fr] gap-8">
+      <aside class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
+        <h2 class="text-lg font-semibold">Bảng điều khiển</h2>
+        <nav class="space-y-2 text-sm">
+          <a href="admin-dashboard.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Tổng quan</a>
+          <a href="admin-products.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Sản phẩm</a>
+          <a href="admin-orders.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/70 border border-brand-red/40">Đơn hàng</a>
+          <a href="admin-users.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Người dùng</a>
+          <a href="admin-coupons.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Mã giảm giá</a>
+          <a href="admin-categories.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Danh mục/Thẻ</a>
+          <a href="admin-banners.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Banners/Media</a>
+          <a href="admin-reviews.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Đánh giá & Hỏi đáp</a>
+          <a href="admin-support.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hỗ trợ (Tickets)</a>
+          <a href="admin-wallet.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Ví & Giao dịch</a>
+          <a href="admin-refunds.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hoàn tiền/Payouts</a>
+          <a href="admin-risk.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Rủi ro/Fraud</a>
+          <a href="admin-settings.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Cấu hình</a>
+          <a href="admin-system.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hệ thống/Health</a>
+          <a href="admin-audit.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Nhật ký/Audit</a>
+        </nav>
+      </aside>
+      <section class="space-y-6">
+        <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-6">
+          <div class="flex items-center justify-between">
+            <h1 class="text-xl font-semibold">Quản lý đơn hàng</h1>
+            <a href="admin.html" class="text-sm text-brand-gray hover:text-brand-white">Về tổng quan</a>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-sm">
+            <input id="admin-order-search" placeholder="Tìm mã đơn..." class="bg-brand-bg/60 border border-white/10 rounded-2xl px-3 py-2 w-40" />
+            <select id="admin-order-status" class="bg-brand-bg/60 border border-white/10 rounded-2xl px-3 py-2">
+              <option value="">Trạng thái: Tất cả</option>
+              <option value="processing">processing</option>
+              <option value="delivered">delivered</option>
+              <option value="completed">completed</option>
+              <option value="refunded">refunded</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-brand-gray">
+                  <th class="py-2">Mã</th>
+                  <th class="py-2">Ngày</th>
+                  <th class="py-2">Trạng thái</th>
+                  <th class="py-2">Tổng</th>
+                  <th class="py-2">Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="admin-order-rows">
+                <tr>
+                  <td>DM-20251001-001</td>
+                  <td>01/10/2025</td>
+                  <td><span class="inline-flex items-center gap-1 px-2 py-1 rounded-2xl text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30">● processing</span></td>
+                  <td>1.290.000₫</td>
+                  <td><a href="admin-order-detail.html" class="px-3 py-1 rounded-2xl border border-white/10 text-xs inline-block">Chi tiết</a></td>
+                </tr>
+                <tr>
+                  <td>DM-20251001-002</td>
+                  <td>01/10/2025</td>
+                  <td><span class="inline-flex items-center gap-1 px-2 py-1 rounded-2xl text-xs bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">● completed</span></td>
+                  <td>2.450.000₫</td>
+                  <td><a href="admin-order-detail.html" class="px-3 py-1 rounded-2xl border border-white/10 text-xs inline-block">Chi tiết</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="admin-order-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-brand-surface border-l border-white/5 translate-x-full transition-transform duration-300 z-40">
+            <div class="px-5 py-4 border-b border-white/5 flex items-center justify-between">
+              <h3 class="text-lg font-semibold">Chi tiết đơn</h3>
+              <button id="admin-order-drawer-close" class="w-9 h-9 rounded-2xl bg-white/5 flex items-center justify-center"><i data-lucide="x"></i></button>
+            </div>
+            <div class="p-5 space-y-4 text-sm" id="admin-order-drawer-content"></div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+  <a href="admin.html" class="fixed bottom-6 right-6 px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow z-40">Về tổng quan</a>
+  <div data-component="footer"></div>
+  <script defer src="assets/js/components.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>
+
+

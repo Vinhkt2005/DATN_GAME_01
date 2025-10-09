@@ -30,106 +30,651 @@
   </script>
 </head>
 <body class="bg-brand-bg text-brand-white font-['Be_Vietnam_Pro']" data-page="home">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-surface focus:border focus:border-white/10">Bỏ qua tới nội dung chính</a>
   <div data-component="header"></div>
-  <main class="flex-1">
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-      <div class="relative">
-        <div class="swiper hero-slider" id="hero-slider"></div>
+  <main id="main-content" class="flex-1" x-cloak>
+    <div aria-live="polite" class="sr-only" id="global-announcer"></div>
+    <noscript>
+      <div class="max-w-[1280px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-300 text-sm my-4">
+        Trang này sử dụng JavaScript để hiển thị nội dung động. Vui lòng bật JavaScript để trải nghiệm đầy đủ.
+      </div>
+    </noscript>
+    <section class="max-w-[1280px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16 space-y-14 md:space-y-20">
+      <!-- 1) Hero Swiper -->
+      <div class="relative" id="hero-section">
+        <div class="swiper hero-slider" id="hero-slider" role="region" aria-label="Trình chiếu sản phẩm nổi bật">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="relative rounded-3xl overflow-hidden aspect-[21/9] md:aspect-[21/9] mobile:aspect-[4/3] border border-white/5">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"></div>
+                <img src="assets/img/hero-steam.jpg" alt="Tài khoản Steam độc quyền" class="w-full h-full object-cover opacity-80" loading="lazy" decoding="async" width="1920" height="820"/>
+                <div class="absolute inset-0 flex flex-col justify-center gap-4 p-6 md:p-10 max-w-lg" data-aos="fade-up">
+                  <span class="inline-flex w-max px-3 py-1 rounded-full bg-white/10 text-xs uppercase tracking-widest text-brand-white border border-white/10">Hot Drop</span>
+                  <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold leading-tight">Tài khoản Steam độc quyền</h1>
+                  <p class="text-sm md:text-base lg:text-lg text-brand-gray">Hơn 3.000 game AAA, bảo hành trọn đời</p>
+                  <div class="flex items-center gap-3 mt-4">
+                    <a href="product-steam-001.html" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-brand-red to-[#FF5A5A] px-5 py-3 font-semibold text-white shadow focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">Mua ngay</a>
+                    <a href="category.html" class="px-5 py-3 rounded-xl border border-white/10 text-sm hover:border-brand-red transition focus-visible:ring-2 focus-visible:ring-brand-red">Khám phá</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="relative rounded-3xl overflow-hidden aspect-[21/9] md:aspect-[21/9] mobile:aspect-[4/3] border border-white/5">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"></div>
+                <img src="assets/img/hero-valorant.jpg" alt="Valorant Radiant Account" class="w-full h-full object-cover opacity-80" loading="lazy" decoding="async" width="1920" height="820"/>
+                <div class="absolute inset-0 flex flex-col justify-center gap-4 p-6 md:p-10 max-w-lg" data-aos="fade-up">
+                  <span class="inline-flex w-max px-3 py-1 rounded-full bg-white/10 text-xs uppercase tracking-widest text-brand-white border border-white/10">Limited</span>
+                  <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold leading-tight">Valorant Radiant Account</h1>
+                  <p class="text-sm md:text-base lg:text-lg text-brand-gray">Full skin bundle + rank Radiant 40 RR</p>
+                  <div class="flex items-center gap-3 mt-4">
+                    <a href="product-valo-elite.html" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-brand-red to-[#FF5A5A] px-5 py-3 font-semibold text-white shadow focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">Khám phá</a>
+                    <a href="category.html" class="px-5 py-3 rounded-xl border border-white/10 text-sm hover:border-brand-red transition focus-visible:ring-2 focus-visible:ring-brand-red">Khám phá</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="relative rounded-3xl overflow-hidden aspect-[21/9] md:aspect-[21/9] mobile:aspect-[4/3] border border-white/5">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"></div>
+                <img src="assets/img/hero-genshin.jpg" alt="Genshin Impact — 5★ đầu game" class="w-full h-full object-cover opacity-80" loading="lazy" decoding="async" width="1920" height="820"/>
+                <div class="absolute inset-0 flex flex-col justify-center gap-4 p-6 md:p-10 max-w-lg" data-aos="fade-up">
+                  <span class="inline-flex w-max px-3 py-1 rounded-full bg-white/10 text-xs uppercase tracking-widest text-brand-white border border-white/10">Flash Sale</span>
+                  <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold leading-tight">Genshin Impact — 5★ đầu game</h1>
+                  <p class="text-sm md:text-base lg:text-lg text-brand-gray">Raiden Shogun + Nahida + 20.000 Nguyên Thạch</p>
+                  <div class="flex items-center gap-3 mt-4">
+                    <a href="product-genshin-005.html" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-brand-red to-[#FF5A5A] px-5 py-3 font-semibold text-white shadow focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">Săn ngay</a>
+                    <a href="category.html" class="px-5 py-3 rounded-xl border border-white/10 text-sm hover:border-brand-red transition focus-visible:ring-2 focus-visible:ring-brand-red">Khám phá</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="absolute inset-x-0 bottom-6 flex items-center justify-between px-6">
           <div class="hero-pagination"></div>
           <div class="flex gap-2">
-            <button class="hero-prev w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/10"><i data-lucide="chevron-left"></i></button>
-            <button class="hero-next w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-white/10"><i data-lucide="chevron-right"></i></button>
+            <button class="hero-prev w-[44px] h-[44px] rounded-full bg-white/10 flex items-center justify-center border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black touch-target" aria-label="Slide trước"><i data-lucide="chevron-left"></i></button>
+            <button class="hero-next w-[44px] h-[44px] rounded-full bg-white/10 flex items-center justify-center border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black touch-target" aria-label="Slide sau"><i data-lucide="chevron-right"></i></button>
           </div>
         </div>
       </div>
-      <div class="space-y-6">
+
+      <!-- 2) Chip danh mục nhanh -->
+      <div class="space-y-6" id="category-chips-section">
         <div class="flex items-center justify-between">
-          <h2 class="text-2xl font-semibold">Danh mục nổi bật</h2>
-          <a href="catalog.html" class="text-sm text-brand-gray hover:text-brand-red">Xem tất cả</a>
+          <h2 class="text-2xl font-semibold" id="category-chips-heading">Danh mục nổi bật</h2>
+          <a href="category.html" class="text-sm text-brand-gray hover:text-brand-red">Xem tất cả</a>
         </div>
-        <div class="swiper category-slider">
-          <div class="swiper-wrapper" id="category-slider"></div>
+        <div class="flex gap-3 overflow-x-auto scrollbar-hide pb-2" role="tablist" aria-label="Lọc theo danh mục">
+          <button class="category-chip rounded-full border border-white/10 bg-black/30 px-4 py-2 text-sm font-semibold hover:border-white/20 focus-visible:ring-2 focus-visible:ring-brand-red whitespace-nowrap" role="tab" aria-selected="true" data-category="all">Tất cả</button>
+          <button class="category-chip rounded-full border border-white/10 bg-black/30 px-4 py-2 text-sm font-semibold hover:border-white/20 focus-visible:ring-2 focus-visible:ring-brand-red whitespace-nowrap" role="tab" aria-selected="false" data-category="steam">Steam</button>
+          <button class="category-chip rounded-full border border-white/10 bg-black/30 px-4 py-2 text-sm font-semibold hover:border-white/20 focus-visible:ring-2 focus-visible:ring-brand-red whitespace-nowrap" role="tab" aria-selected="false" data-category="riot">Riot</button>
+          <button class="category-chip rounded-full border border-white/10 bg-black/30 px-4 py-2 text-sm font-semibold hover:border-white/20 focus-visible:ring-2 focus-visible:ring-brand-red whitespace-nowrap" role="tab" aria-selected="false" data-category="garena">Garena</button>
+          <button class="category-chip rounded-full border border-white/10 bg-black/30 px-4 py-2 text-sm font-semibold hover:border-white/20 focus-visible:ring-2 focus-visible:ring-brand-red whitespace-nowrap" role="tab" aria-selected="false" data-category="epic">Epic</button>
+          <button class="category-chip rounded-full border border-white/10 bg-black/30 px-4 py-2 text-sm font-semibold hover:border-white/20 focus-visible:ring-2 focus-visible:ring-brand-red whitespace-nowrap" role="tab" aria-selected="false" data-category="mobile">Mobile</button>
         </div>
       </div>
-      <div class="space-y-6" id="promos">
+
+      <!-- 3) Sản phẩm nổi bật (Featured Grid) -->
+      <div class="space-y-6" id="featured-section">
         <div class="flex items-center justify-between">
-          <h2 class="text-2xl font-semibold">Flash Sale</h2>
-          <div class="text-sm text-brand-gray">Kết thúc sau <span id="flash-sale-countdown" class="font-semibold text-brand-white">--:--:--</span></div>
+          <h2 class="text-2xl font-semibold" id="featured-heading">Sản phẩm nổi bật</h2>
+          <a href="category.html" class="text-sm text-brand-gray hover:text-brand-red">Xem tất cả</a>
         </div>
-        <div class="grid md:grid-cols-3 gap-6" id="flash-sale-list"></div>
-      </div>
-      <div class="space-y-6">
-        <div class="flex items-center justify-between">
-          <h2 class="text-2xl font-semibold">Gói tài khoản đề xuất</h2>
-          <a href="catalog.html" class="text-sm text-brand-gray hover:text-brand-red">Khám phá thêm</a>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4" id="featured-grid"></div>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-10 items-center">
-        <div class="space-y-4">
-          <span class="text-brand-red text-sm uppercase tracking-widest">Bảo mật đa tầng</span>
-          <h2 class="text-3xl font-bold leading-tight">Luồng thanh toán & nhận tài khoản an toàn tuyệt đối</h2>
-          <ul class="space-y-3 text-sm text-brand-gray">
-            <li class="flex items-center gap-3"><i data-lucide="shield" class="text-brand-red"></i>Thanh toán qua cổng bảo mật PCI-DSS với OTP</li>
-            <li class="flex items-center gap-3"><i data-lucide="lock" class="text-brand-red"></i>Thông tin tài khoản được mã hoá, chỉ reveal 1 lần</li>
-            <li class="flex items-center gap-3"><i data-lucide="cpu" class="text-brand-red"></i>Hệ thống chống login lạ, cảnh báo realtime</li>
-          </ul>
-          <div class="flex items-center gap-4">
-            <a href="checkout.html" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow">Bắt đầu thanh toán</a>
-            <a href="support.html" class="text-sm text-brand-gray hover:text-brand-red">Tìm hiểu quy trình</a>
-          </div>
-        </div>
-        <div class="rounded-3xl border border-white/5 bg-brand-surface/70 p-8 space-y-6">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-3xl bg-white/10 flex items-center justify-center"><i data-lucide="zap"></i></div>
-            <div>
-              <h3 class="font-semibold">Luồng mua 3 bước</h3>
-              <p class="text-xs text-brand-gray">Chọn tài khoản → Thanh toán → Reveal trong mục Đơn hàng</p>
+      
+        <div class="relative" id="featured-carousel">
+          <!-- Buttons -->
+          <button type="button"
+                  class="absolute left-0 top-1/2 -translate-y-1/2 z-10 rounded-full border border-white/10 bg-brand-surface/70 backdrop-blur px-3 py-2 hover:border-brand-red"
+                  data-action="prev" aria-label="Trước">
+            &#10094;
+          </button>
+          <button type="button"
+                  class="absolute right-0 top-1/2 -translate-y-1/2 z-10 rounded-full border border-white/10 bg-brand-surface/70 backdrop-blur px-3 py-2 hover:border-brand-red"
+                  data-action="next" aria-label="Sau">
+            &#10095;
+          </button>
+      
+          <!-- Viewport -->
+          <div class="overflow-hidden rounded-2xl">
+            <!-- Track -->
+            <div class="flex transition-transform duration-300 ease-out will-change-transform" data-track>
+              <!-- ===== SLIDE CARDS (giữ nguyên nội dung card của bạn; có thể thêm/bớt) ===== -->
+              <!-- CARD 1 -->
+              <article class="min-w-0 shrink-0 p-2" data-slide>
+                <div class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow h-full">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                    <a href="product-steam-001.html" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                      <img src="https://source.unsplash.com/featured/800x600?steam,game" alt="Steam Prime — CS2 Master Guardian" class="w-full h-full object-cover" loading="lazy" decoding="async" width="360" height="270"/>
+                    </a>
+                    <div class="card-overlay">
+                      <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="steam-001" data-name="Steam Prime — CS2 Master Guardian" data-price="189000" data-image="https://source.unsplash.com/featured/800x600?steam,game">
+                        <i data-lucide="shopping-cart"></i>
+                      </button>
+                      <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="steam-001" data-name="Steam Prime — CS2 Master Guardian" data-price="189000" data-image="https://source.unsplash.com/featured/800x600?steam,game" onclick="buyNowFromDataset(this)">
+                        <i data-lucide="credit-card"></i>
+                      </button>
+                    </div>
+                  </div>
+                  </a>
+                  <div class="space-y-3">
+                    <h3 class="font-semibold text-sm line-clamp-2"><a href="product-steam-001.html" class="hover:text-brand-red">Steam Prime — CS2 Master Guardian</a></h3>
+                    <div class="flex items-center gap-2 text-xs">
+                      <div class="flex items-center gap-1" data-lucide-render>
+                        <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star-half" class="text-brand-red"></i>
+                      </div>
+                      <span class="text-brand-gray">4.9</span><span class="text-brand-gray">•</span><span class="text-brand-gray">1287 đã bán</span>
+                    </div>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex items-baseline gap-2">
+                        <span class="text-lg font-bold text-brand-red">189.000 ₫</span>
+                        <span class="text-sm text-brand-gray line-through">250.000 ₫</span>
+                      </div>
+                    
+                    </div>
+                  </div>
+                </div>
+              </article>
+      
+              <!-- CARD 2 -->
+              <article class="min-w-0 shrink-0 p-2" data-slide>
+                <div class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow h-full">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                    <a href="product-valo-elite.html" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                      <img src="https://source.unsplash.com/featured/800x600?valorant" alt="Valorant — Radiant | 67 Skin Bundle" class="w-full h-full object-cover" loading="lazy" decoding="async" width="360" height="270"/>
+                    </a>
+                    <div class="card-overlay">
+                      <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="valo-elite" data-name="Valorant — Radiant | 67 Skin Bundle" data-price="2590000" data-image="https://source.unsplash.com/featured/800x600?valorant">
+                        <i data-lucide="shopping-cart"></i>
+                      </button>
+                      <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="valo-elite" data-name="Valorant — Radiant | 67 Skin Bundle" data-price="2590000" data-image="https://source.unsplash.com/featured/800x600?valorant" onclick="buyNowFromDataset(this)">
+                        <i data-lucide="credit-card"></i>
+                      </button>
+                    </div>
+                  </div>
+                  </a>
+                  <div class="space-y-3">
+                    <h3 class="font-semibold text-sm line-clamp-2"><a href="product-valo-elite.html" class="hover:text-brand-red">Valorant — Radiant | 67 Skin Bundle</a></h3>
+                    <div class="flex items-center gap-2 text-xs">
+                      <div class="flex items-center gap-1" data-lucide-render>
+                        <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                      </div>
+                      <span class="text-brand-gray">5.0</span><span class="text-brand-gray">•</span><span class="text-brand-gray">322 đã bán</span>
+                    </div>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex items-baseline gap-2">
+                        <span class="text-lg font-bold text-brand-red">2.590.000 ₫</span>
+                        <span class="text-sm text-brand-gray line-through">3.200.000 ₫</span>
+                      </div>
+                    
+                    </div>
+                  </div>
+                </div>
+              </article>
+      
+              <!-- CARD 3 -->
+              <article class="min-w-0 shrink-0 p-2" data-slide>
+                <div class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow h-full">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                    <a href="product-genshin-005.html" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                      <img src="https://source.unsplash.com/featured/800x600?genshin%20impact" alt="Genshin AR58 | 5★ Diluc, Raiden, Nahida" class="w-full h-full object-cover" loading="lazy" decoding="async" width="360" height="270"/>
+                    </a>
+                    <div class="card-overlay">
+                      <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="genshin-005" data-name="Genshin AR58 | 5★ Diluc, Raiden, Nahida" data-price="990000" data-image="https://source.unsplash.com/featured/800x600?genshin%20impact">
+                        <i data-lucide="shopping-cart"></i>
+                      </button>
+                      <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="genshin-005" data-name="Genshin AR58 | 5★ Diluc, Raiden, Nahida" data-price="990000" data-image="https://source.unsplash.com/featured/800x600?genshin%20impact" onclick="buyNowFromDataset(this)">
+                        <i data-lucide="credit-card"></i>
+                      </button>
+                    </div>
+                  </div>
+                  </a>
+                  <div class="space-y-3">
+                    <h3 class="font-semibold text-sm line-clamp-2"><a href="product-genshin-005.html" class="hover:text-brand-red">Genshin AR58 | 5★ Diluc, Raiden, Nahida</a></h3>
+                    <div class="flex items-center gap-2 text-xs">
+                      <div class="flex items-center gap-1" data-lucide-render>
+                        <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                      </div>
+                      <span class="text-brand-gray">4.8</span><span class="text-brand-gray">•</span><span class="text-brand-gray">875 đã bán</span>
+                    </div>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex items-baseline gap-2"><span class="text-lg font-bold text-brand-red">990.000 ₫</span></div>
+                      
+                    </div>
+                  </div>
+                </div>
+              </article>
+      
+              <!-- CARD 4 -->
+              <article class="min-w-0 shrink-0 p-2" data-slide>
+                <div class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow h-full">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                    <a href="product-lol-legend.html" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                      <img src="https://source.unsplash.com/featured/800x600?league%20of%20legends" alt="LMHT — Kim Cương II | 120 Trang Phục" class="w-full h-full object-cover" loading="lazy" decoding="async" width="360" height="270"/>
+                    </a>
+                    <div class="card-overlay">
+                      <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="lol-legend" data-name="LMHT — Kim Cương II | 120 Trang Phục" data-price="349000" data-image="https://source.unsplash.com/featured/800x600?league%20of%20legends">
+                        <i data-lucide="shopping-cart"></i>
+                      </button>
+                      <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="lol-legend" data-name="LMHT — Kim Cương II | 120 Trang Phục" data-price="349000" data-image="https://source.unsplash.com/featured/800x600?league%20of%20legends" onclick="buyNowFromDataset(this)">
+                        <i data-lucide="credit-card"></i>
+                      </button>
+                    </div>
+                  </div>
+                  </a>
+                  <div class="space-y-3">
+                    <h3 class="font-semibold text-sm line-clamp-2"><a href="product-lol-legend.html" class="hover:text-brand-red">LMHT — Kim Cương II | 120 Trang Phục</a></h3>
+                    <div class="flex items-center gap-2 text-xs">
+                      <div class="flex items-center gap-1" data-lucide-render>
+                        <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                      </div>
+                      <span class="text-brand-gray">4.7</span><span class="text-brand-gray">•</span><span class="text-brand-gray">1899 đã bán</span>
+                    </div>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex items-baseline gap-2"><span class="text-lg font-bold text-brand-red">349.000 ₫</span></div>
+                      
+                    </div>
+                  </div>
+                </div>
+              </article>
+      
+              <!-- CARD 5 -->
+              <article class="min-w-0 shrink-0 p-2" data-slide>
+                <div class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow h-full">
+                  <a href="product-pubg-elite.html" class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                    <img src="assets/img/pro-pubg.jpg" alt="PUBG Mobile — Conqueror | 50 Skin" class="w-full h-full object-cover" loading="lazy" decoding="async" width="360" height="270"/>
+                  </a>
+                  <div class="space-y-3">
+                    <h3 class="font-semibold text-sm line-clamp-2"><a href="product-pubg-elite.html" class="hover:text-brand-red">PUBG Mobile — Conqueror | 50 Skin</a></h3>
+                    <div class="flex items-center gap-2 text-xs">
+                      <div class="flex items-center gap-1" data-lucide-render>
+                        <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                      </div>
+                      <span class="text-brand-gray">4.6</span><span class="text-brand-gray">•</span><span class="text-brand-gray">654 đã bán</span>
+                    </div>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex items-baseline gap-2"><span class="text-lg font-bold text-brand-red">450.000 ₫</span></div>
+                      <div class="flex gap-2 flex-wrap">
+                        <button class="px-3 py-1 rounded-xl border border-white/10 text-xs hover:border-brand-red transition"
+                                data-add-to-cart="pubg-elite" data-name="PUBG Mobile — Conqueror | 50 Skin" data-price="450000" data-image="assets/img/pro-pubg.jpg">Thêm giỏ</button>
+                        <button class="px-3 py-1 rounded-xl bg-gradient-to-r from-brand-red to-brand-white text-black text-xs font-semibold"
+                                onclick="window.location.href='product-pubg-elite.html'">Mua ngay</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+      
+              <!-- CARD 6 -->
+              <article class="min-w-0 shrink-0 p-2" data-slide>
+                <div class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow h-full">
+                  <a href="product-fortnite-pro.html" class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                    <img src="assets/img/pro-fortnite.jpg" alt="Fortnite — 200+ Skins | V-Bucks" class="w-full h-full object-cover" loading="lazy" decoding="async" width="360" height="270"/>
+                  </a>
+                  <div class="space-y-3">
+                    <h3 class="font-semibold text-sm line-clamp-2"><a href="product-fortnite-pro.html" class="hover:text-brand-red">Fortnite — 200+ Skins | V-Bucks</a></h3>
+                    <div class="flex items-center gap-2 text-xs">
+                      <div class="flex items-center gap-1" data-lucide-render>
+                        <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                      </div>
+                      <span class="text-brand-gray">4.5</span><span class="text-brand-gray">•</span><span class="text-brand-gray">432 đã bán</span>
+                    </div>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex items-baseline gap-2"><span class="text-lg font-bold text-brand-red">320.000 ₫</span></div>
+                      <div class="flex gap-2 flex-wrap">
+                        <button class="px-3 py-1 rounded-xl border border-white/10 text-xs hover:border-brand-red transition"
+                                data-add-to-cart="fortnite-pro" data-name="Fortnite — 200+ Skins | V-Bucks" data-price="320000" data-image="assets/img/pro-fortnite.jpg">Thêm giỏ</button>
+                        <button class="px-3 py-1 rounded-xl bg-gradient-to-r from-brand-red to-brand-white text-black text-xs font-semibold"
+                                onclick="window.location.href='product-fortnite-pro.html'">Mua ngay</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <!-- ===== /SLIDE CARDS ===== -->
             </div>
           </div>
-          <div class="space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red font-semibold">1</div>
-              <div>
-                <p class="font-semibold text-sm">Thêm sản phẩm vào giỏ</p>
-                <p class="text-xs text-brand-gray">Mini cart hiển thị realtime, có thể điều chỉnh số lượng.</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red font-semibold">2</div>
-              <div>
-                <p class="font-semibold text-sm">Thanh toán đa kênh</p>
-                <p class="text-xs text-brand-gray">Ví điện tử, chuyển khoản, thẻ quốc tế với QR.</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red font-semibold">3</div>
-              <div>
-                <p class="font-semibold text-sm">Reveal thông tin 1 lần</p>
-                <p class="text-xs text-brand-gray">Sao chép nhanh tài khoản & mật khẩu, hướng dẫn đổi.</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
-      <section class="space-y-6">
+      
+
+      <!-- 4) Flash Sale (Countdown + Carousel) -->
+      <div class="space-y-6" id="flash-sale-section">
         <div class="flex items-center justify-between">
-          <h2 class="text-2xl font-semibold">Khách hàng nói gì</h2>
-          <a href="support.html" class="text-sm text-brand-gray hover:text-brand-red">Gửi đánh giá</a>
+          <h2 class="text-2xl font-semibold" id="flash-sale-heading">Flash Sale</h2>
+          <div class="text-sm text-brand-gray flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span>Kết thúc sau <span id="flash-sale-countdown" class="font-semibold text-brand-white" aria-live="polite">--:--:--</span></span>
+          </div>
         </div>
-        <div class="grid md:grid-cols-3 gap-6" id="review-list"></div>
-      </section>
-      <section class="rounded-3xl border border-white/5 bg-brand-surface/70 p-8 space-y-6">
+        <div id="flash-sale-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <article class="rounded-2xl border border-brand-red/30 bg-brand-bg/70 p-4 flex flex-col gap-3 shadow-glow">
+                <div class="aspect-square w-full overflow-hidden rounded-xl mb-2">
+                  <img src="assets/img/pro-pubg.jpg" alt="PUBG — Top 0.01%" class="w-full h-full object-cover" loading="lazy" decoding="async" width="200" height="200"/>
+                  <div class="absolute top-2 right-2">
+                    <span class="px-2 py-1 rounded-full bg-amber-500/90 text-xs font-semibold text-white">-35%</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">PUBG — Top 0.01%</h3>
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-lg font-bold text-brand-red">129.000 ₫</span>
+                      <span class="text-sm text-brand-gray line-through ml-2">198.462 ₫</span>
+                    </div>
+                    <button class="px-3 py-1 rounded-xl bg-gradient-to-r from-brand-red to-brand-white text-black text-xs font-semibold" data-add-to-cart="pubg-elite" data-name="PUBG — Top 0.01%" data-price="129000" data-image="assets/img/pro-pubg.jpg">Mua ngay</button>
+                  </div>
+                </div>
+            </article>
+            <article class="rounded-2xl border border-brand-red/30 bg-brand-bg/70 p-4 flex flex-col gap-3 shadow-glow">
+                <div class="aspect-square w-full overflow-hidden rounded-xl mb-2">
+                  <img src="assets/img/pro-fo4.jpg" alt="FO4 — Top 50 VN" class="w-full h-full object-cover" loading="lazy" decoding="async" width="200" height="200"/>
+                  <div class="absolute top-2 right-2">
+                    <span class="px-2 py-1 rounded-full bg-amber-500/90 text-xs font-semibold text-white">-25%</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">FO4 — Top 50 VN</h3>
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-lg font-bold text-brand-red">499.000 ₫</span>
+                      <span class="text-sm text-brand-gray line-through ml-2">665.333 ₫</span>
+                    </div>
+                    <button class="px-3 py-1 rounded-xl bg-gradient-to-r from-brand-red to-brand-white text-black text-xs font-semibold" data-add-to-cart="fo4-legend" data-name="FO4 — Top 50 VN" data-price="499000" data-image="assets/img/pro-fo4.jpg">Mua ngay</button>
+                  </div>
+                </div>
+            </article>
+            <article class="rounded-2xl border border-brand-red/30 bg-brand-bg/70 p-4 flex flex-col gap-3 shadow-glow">
+                <div class="aspect-square w-full overflow-hidden rounded-xl mb-2">
+                  <img src="assets/img/pro-wr.jpg" alt="Tốc Chiến — Challenger" class="w-full h-full object-cover" loading="lazy" decoding="async" width="200" height="200"/>
+                  <div class="absolute top-2 right-2">
+                    <span class="px-2 py-1 rounded-full bg-amber-500/90 text-xs font-semibold text-white">-42%</span>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">Tốc Chiến — Challenger</h3>
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-lg font-bold text-brand-red">279.000 ₫</span>
+                    </div>
+                    <button class="px-3 py-1 rounded-xl bg-gradient-to-r from-brand-red to-brand-white text-black text-xs font-semibold" data-add-to-cart="wildrift-supreme" data-name="Tốc Chiến — Challenger" data-price="279000" data-image="assets/img/pro-wr.jpg">Mua ngay</button>
+                  </div>
+                </div>
+            </article>
+        </div>
+      </div>
+
+      <!-- 5) Bán chạy (Best Sellers) -->
+      <div class="space-y-6" id="best-sellers-section">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-2xl font-semibold">Câu hỏi thường gặp</h3>
-            <p class="text-sm text-brand-gray mt-2">Giải đáp mọi thắc mắc về bảo hành, thanh toán và quy trình giao dịch.</p>
+            <h2 class="text-2xl font-semibold" id="best-sellers-heading">Bán chạy</h2>
+            <p class="text-sm text-brand-gray mt-1">Sản phẩm được yêu thích nhất</p>
           </div>
-          <a href="support.html" class="hidden md:inline-flex px-5 py-3 rounded-2xl border border-white/10 text-sm hover:border-brand-red">Xem trung tâm hỗ trợ</a>
+          <a href="category.html?sort=sold" class="text-sm text-brand-gray hover:text-brand-red">Xem tất cả</a>
         </div>
-        <div class="grid md:grid-cols-2 gap-6" id="faq-list"></div>
-      </section>
+        <div id="best-sellers-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                  <a href="product-lol-legend.html" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                    <img src="https://source.unsplash.com/featured/800x600?league%20of%20legends" alt="LMHT — Kim Cương II | 120 Trang Phục" class="w-full h-full object-cover" loading="lazy" decoding="async" width="300" height="225"/>
+                  </a>
+                  <div class="card-overlay">
+                    <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="lol-legend" data-name="LMHT — Kim Cương II | 120 Trang Phục" data-price="349000" data-image="assets/img/pro-lol.jpg"><i data-lucide="shopping-cart"></i></button>
+                    <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="lol-legend" data-name="LMHT — Kim Cương II | 120 Trang Phục" data-price="349000" data-image="assets/img/pro-lol.jpg" onclick="buyNowFromDataset(this)"><i data-lucide="credit-card"></i></button>
+                  </div>
+                  <div class="absolute top-2 left-2"><span class="px-2 py-1 rounded-full bg-brand-red/90 text-xs font-semibold text-white">Bán chạy</span></div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">LMHT — Kim Cương II | 120 Trang Phục</h3>
+                  <div class="flex items-center gap-2 text-xs">
+                    <div class="flex items-center gap-1" data-lucide-render>
+                      <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                    </div>
+                    <span class="text-brand-gray">4.7</span>
+                    <span class="text-brand-gray">•</span>
+                    <span class="text-brand-gray">1899 đã bán</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-bold text-brand-red">349.000 ₫</span>
+                  </div>
+                </div>
+              </article>
+            <article class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                  <a href="product-steam-001.html" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                    <img src="https://source.unsplash.com/featured/800x600?steam,game" alt="Steam Prime — CS2 Master Guardian" class="w-full h-full object-cover" loading="lazy" decoding="async" width="300" height="225"/>
+                  </a>
+                  <div class="card-overlay">
+                    <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="steam-001" data-name="Steam Prime — CS2 Master Guardian" data-price="189000" data-image="assets/img/pro-steam-cs.jpg"><i data-lucide="shopping-cart"></i></button>
+                    <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="steam-001" data-name="Steam Prime — CS2 Master Guardian" data-price="189000" data-image="assets/img/pro-steam-cs.jpg" onclick="buyNowFromDataset(this)"><i data-lucide="credit-card"></i></button>
+                  </div>
+                  <div class="absolute top-2 left-2"><span class="px-2 py-1 rounded-full bg-brand-red/90 text-xs font-semibold text-white">Bán chạy</span></div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">Steam Prime — CS2 Master Guardian</h3>
+                  <div class="flex items-center gap-2 text-xs">
+                    <div class="flex items-center gap-1" data-lucide-render>
+                      <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star-half" class="text-brand-red"></i>
+                    </div>
+                    <span class="text-brand-gray">4.9</span>
+                    <span class="text-brand-gray">•</span>
+                    <span class="text-brand-gray">1287 đã bán</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-bold text-brand-red">189.000 ₫</span>
+                  </div>
+        </div>
+              </article>
+        </div>
+      </div>
+
+      <!-- 6) Mới cập nhật (New Updates) -->
+      <div class="space-y-6" id="new-updates-section">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold" id="new-updates-heading">Mới cập nhật</h2>
+            <p class="text-sm text-brand-gray mt-1">Sản phẩm vừa được thêm</p>
+          </div>
+          <a href="category.html?sort=newest" class="text-sm text-brand-gray hover:text-brand-red">Xem tất cả</a>
+        </div>
+        <div id="new-updates-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <article class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                  <a href="product-genshin-005.html" class="block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+                  <img src="https://source.unsplash.com/featured/800x600?genshin%20impact" alt="Genshin AR58 | 5★ Diluc, Raiden, Nahida" class="w-full h-full object-cover" loading="lazy" decoding="async" width="300" height="225"/>
+                  </a>
+                  <div class="card-overlay">
+                    <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="genshin-005" data-name="Genshin AR58 | 5★ Diluc, Raiden, Nahida" data-price="990000" data-image="assets/img/pro-genshin.jpg"><i data-lucide="shopping-cart"></i></button>
+                    <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="genshin-005" data-name="Genshin AR58 | 5★ Diluc, Raiden, Nahida" data-price="990000" data-image="assets/img/pro-genshin.jpg" onclick="buyNowFromDataset(this)"><i data-lucide="credit-card"></i></button>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">Genshin AR58 | 5★ Diluc, Raiden, Nahida</h3>
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-bold text-brand-red">990.000 ₫</span>
+                    
+                  </div>
+                </div>
+              </article>
+            <article class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                  <img src="https://source.unsplash.com/featured/800x600?steam,game" alt="Steam Prime — CS2 Master Guardian" class="w-full h-full object-cover" loading="lazy" decoding="async" width="300" height="225"/>
+                  <div class="card-overlay">
+                    <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="steam-001" data-name="Steam Prime — CS2 Master Guardian" data-price="189000" data-image="assets/img/pro-steam-cs.jpg"><i data-lucide="shopping-cart"></i></button>
+                    <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="steam-001" data-name="Steam Prime — CS2 Master Guardian" data-price="189000" data-image="assets/img/pro-steam-cs.jpg" onclick="buyNowFromDataset(this)"><i data-lucide="credit-card"></i></button>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">Steam Prime — CS2 Master Guardian</h3>
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-bold text-brand-red">189.000 ₫</span>
+                    
+                  </div>
+                </div>
+              </article>
+            <article class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 card-media">
+                  <img src="assets/img/pro-lol.jpg" alt="LMHT — Kim Cương II | 120 Trang Phục" class="w-full h-full object-cover" loading="lazy" decoding="async" width="300" height="225"/>
+                  <div class="card-overlay">
+                    <button class="ov-btn" aria-label="Thêm giỏ" data-add-to-cart="lol-legend" data-name="LMHT — Kim Cương II | 120 Trang Phục" data-price="349000" data-image="assets/img/pro-lol.jpg"><i data-lucide="shopping-cart"></i></button>
+                    <button class="ov-btn" aria-label="Mua ngay" data-add-to-cart="lol-legend" data-name="LMHT — Kim Cương II | 120 Trang Phục" data-price="349000" data-image="assets/img/pro-lol.jpg" onclick="buyNowFromDataset(this)"><i data-lucide="credit-card"></i></button>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3 class="font-semibold text-sm line-clamp-2">LMHT — Kim Cương II | 120 Trang Phục</h3>
+                  <div class="flex items-center justify-between">
+                    <span class="text-lg font-bold text-brand-red">349.000 ₫</span>
+                    
+                  </div>
+        </div>
+              </article>
+        </div>
+      </div>
+
+      <!-- 7) Cam kết & Thanh toán (Trust & Payments) -->
+      <div class="space-y-6" id="trust-payments-section">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold" id="trust-payments-heading">Cam kết & Thanh toán</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="trust-payments-list">
+          <div class="rounded-2xl border border-white/10 bg-black/30 p-5 flex flex-col items-center gap-3 text-center" data-tippy-content="Bảo hành đổi mới 1-1 trong 7-30 ngày">
+            <i data-lucide="shield-check" class="w-6 h-6 text-brand-red" aria-hidden="true"></i>
+            <div>
+              <h3 class="font-semibold text-sm" id="trust-1">Bảo hành</h3>
+              <p class="text-xs text-brand-gray">7-30 ngày</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-black/30 p-5 flex flex-col items-center gap-3 text-center" data-tippy-content="Hoàn tiền 100% nếu tài khoản không đúng mô tả">
+            <i data-lucide="refresh-cw" class="w-6 h-6 text-brand-red" aria-hidden="true"></i>
+            <div>
+              <h3 class="font-semibold text-sm" id="trust-2">Hoàn tiền</h3>
+              <p class="text-xs text-brand-gray">Theo chính sách</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-black/30 p-5 flex flex-col items-center gap-3 text-center" data-tippy-content="Giao tài khoản ngay sau khi thanh toán thành công">
+            <i data-lucide="zap" class="w-6 h-6 text-brand-red" aria-hidden="true"></i>
+            <div>
+              <h3 class="font-semibold text-sm" id="trust-3">Giao nhanh</h3>
+              <p class="text-xs text-brand-gray">Tức thời</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-black/30 p-5 flex flex-col items-center gap-3 text-center" data-tippy-content="Hỗ trợ khách hàng 24/7 qua nhiều kênh">
+            <i data-lucide="headphones" class="w-6 h-6 text-brand-red" aria-hidden="true"></i>
+            <div>
+              <h3 class="font-semibold text-sm" id="trust-4">Hỗ trợ</h3>
+              <p class="text-xs text-brand-gray">24/7</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-black/30 p-5 flex flex-col items-center gap-3 text-center" data-tippy-content="Thanh toán an toàn qua QR, ví điện tử, thẻ quốc tế">
+            <i data-lucide="credit-card" class="w-6 h-6 text-brand-red" aria-hidden="true"></i>
+            <div>
+              <h3 class="font-semibold text-sm" id="trust-5">Thanh toán</h3>
+              <p class="text-xs text-brand-gray">QR/MoMo/Thẻ</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-black/30 p-5 flex flex-col items-center gap-3 text-center" data-tippy-content="Thông tin tài khoản được mã hóa, chỉ reveal 1 lần">
+            <i data-lucide="lock" class="w-6 h-6 text-brand-red" aria-hidden="true"></i>
+            <div>
+              <h3 class="font-semibold text-sm" id="trust-6">Bảo mật</h3>
+              <p class="text-xs text-brand-gray">Thông tin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8) Review ngắn (Mini Testimonials) -->
+      <div class="space-y-6" id="mini-testimonials-section">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold" id="mini-testimonials-heading">Khách hàng nói gì</h2>
+          <a href="support.html" class="text-sm text-brand-gray hover:text-brand-red">Gửi đánh giá</a>
+        </div>
+        <div class="swiper mini-testimonials-slider">
+          <div class="swiper-wrapper" id="mini-testimonials-list">
+            <div class="swiper-slide">
+              <blockquote class="rounded-2xl border border-white/10 bg-brand-surface/70 p-4 space-y-3">
+                <div class="flex items-center gap-3">
+                  <img src="assets/img/avatar-1.png" alt="Avatar khách hàng" class="w-8 h-8 rounded-full object-cover" loading="lazy" decoding="async" width="32" height="32"/>
+                  <div>
+                    <p class="font-semibold text-sm">***an</p>
+                    <p class="text-xs text-brand-gray">Steam</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 text-sm" data-lucide-render>
+                  <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star-half" class="text-brand-red"></i>
+                  <span class="text-brand-gray">4.5</span>
+                </div>
+                <p class="text-sm text-brand-gray line-clamp-2">Giao nhanh, tài khoản đúng mô tả. Sẽ ủng hộ tiếp!</p>
+              </blockquote>
+            </div>
+            <div class="swiper-slide">
+              <blockquote class="rounded-2xl border border-white/10 bg-brand-surface/70 p-4 space-y-3">
+                <div class="flex items-center gap-3">
+                  <img src="assets/img/avatar-2.png" alt="Avatar khách hàng" class="w-8 h-8 rounded-full object-cover" loading="lazy" decoding="async" width="32" height="32"/>
+                  <div>
+                    <p class="font-semibold text-sm">***ng</p>
+                    <p class="text-xs text-brand-gray">Valorant</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 text-sm" data-lucide-render>
+                  <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                  <span class="text-brand-gray">4.0</span>
+                </div>
+                <p class="text-sm text-brand-gray line-clamp-2">Support nhiệt tình, bảo hành tốt.</p>
+              </blockquote>
+            </div>
+            <div class="swiper-slide">
+              <blockquote class="rounded-2xl border border-white/10 bg-brand-surface/70 p-4 space-y-3">
+                <div class="flex items-center gap-3">
+                  <img src="assets/img/avatar-3.png" alt="Avatar khách hàng" class="w-8 h-8 rounded-full object-cover" loading="lazy" decoding="async" width="32" height="32"/>
+                  <div>
+                    <p class="font-semibold text-sm">***hi</p>
+                    <p class="text-xs text-brand-gray">Genshin</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 text-sm" data-lucide-render>
+                  <i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i><i data-lucide="star" class="text-brand-red"></i>
+                  <span class="text-brand-gray">5.0</span>
+                </div>
+                <p class="text-sm text-brand-gray line-clamp-2">Tài khoản ngon, giá hợp lý. Rất hài lòng!</p>
+              </blockquote>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+      <!-- 9) Newsletter (Đăng ký nhận tin) -->
+      <div class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 sm:p-8 space-y-6" id="newsletter-section">
+        <div class="text-center space-y-3">
+          <h2 class="text-2xl font-semibold" id="newsletter-heading">Đăng ký nhận tin</h2>
+          <p class="text-sm text-brand-gray">Nhận thông tin khuyến mãi & flash sale mỗi tuần</p>
+        </div>
+        <form id="newsletter-form" class="max-w-md mx-auto space-y-4">
+          <div class="relative">
+            <label for="newsletter-email" class="sr-only">Email</label>
+            <input 
+              type="email" 
+              id="newsletter-email" 
+              name="email" 
+              placeholder="Nhập email của bạn" 
+              class="w-full bg-brand-bg/60 border border-white/10 rounded-2xl px-4 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red" 
+              required 
+              aria-describedby="newsletter-description"
+            />
+            <i data-lucide="mail" class="w-4 h-4 text-brand-gray absolute right-4 top-1/2 -translate-y-1/2"></i>
+          </div>
+          <p id="newsletter-description" class="text-xs text-brand-gray text-center">Không spam. Bạn có thể huỷ đăng ký bất cứ lúc nào.</p>
+          <button 
+            type="submit" 
+            class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+          >
+            Đăng ký
+          </button>
+          <div id="newsletter-message" class="text-sm text-center" aria-live="polite"></div>
+        </form>
+      </div>
     </section>
   </main>
   <div data-component="footer"></div>
@@ -145,7 +690,7 @@
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
-  <script defer src="assets/js/mock-data.js"></script>
+  
   <script defer src="assets/js/components.js"></script>
   <script defer src="assets/js/cart.js"></script>
   <script defer src="assets/js/forms.js"></script>

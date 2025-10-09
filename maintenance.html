@@ -29,19 +29,34 @@
   </script>
 </head>
 <body class="bg-brand-bg text-brand-white min-h-screen flex flex-col items-center justify-center text-center space-y-6" data-page="maintenance">
-  <div class="max-w-lg space-y-4">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-surface focus:border focus:border-white/10">Bỏ qua tới nội dung</a>
+  <main id="main-content" class="max-w-lg space-y-4" x-cloak>
+    <div aria-live="polite" class="sr-only" id="maintenance-announcer"></div>
+    <noscript>
+      <div class="rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-300 text-sm p-3">Trang này dùng JavaScript để đếm ngược. Vui lòng bật JavaScript.</div>
+    </noscript>
     <p class="text-brand-red text-sm uppercase tracking-widest">Hệ thống đang bảo trì</p>
     <h1 class="text-4xl font-bold">Chúng tôi đang nâng cấp máy chủ</h1>
     <p class="text-sm text-brand-gray">DarkMarket.gg sẽ trở lại trong ít phút với hiệu năng tốt hơn. Mọi giao dịch đang bảo lưu và sẽ tiếp tục ngay khi bảo trì kết thúc.</p>
     <div class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-3">
       <p class="text-xs text-brand-gray">Ước tính thời gian còn lại</p>
       <p class="text-3xl font-extrabold" id="maintenance-countdown">00:15:00</p>
+      <div class="h-2 bg-white/10 rounded-full overflow-hidden" aria-hidden="true">
+        <div id="maintenance-progress" class="h-2 bg-brand-red rounded-full" style="width: 0%"></div>
+      </div>
+      <div 
+        id="maintenance-progressbar" 
+        role="progressbar" 
+        aria-label="Tiến độ bảo trì"
+        aria-valuemin="0" aria-valuemax="900" aria-valuenow="0"
+        class="sr-only"
+      ></div>
     </div>
     <div class="flex gap-3 justify-center">
       <a href="support.html" class="px-6 py-3 rounded-2xl border border-white/10 text-sm">Liên hệ hỗ trợ</a>
       <a href="index.html" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold">Thử lại</a>
     </div>
-  </div>
+  </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
@@ -54,7 +69,7 @@
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
-  <script defer src="assets/js/mock-data.js"></script>
+  
   <script defer src="assets/js/components.js"></script>
   <script defer src="assets/js/cart.js"></script>
   <script defer src="assets/js/forms.js"></script>
@@ -62,7 +77,11 @@
   <script defer>
     document.addEventListener('DOMContentLoaded', () => {
       const countdownEl = document.getElementById('maintenance-countdown');
+      const progressEl = document.getElementById('maintenance-progress');
+      const progressbar = document.getElementById('maintenance-progressbar');
+      const announcer = document.getElementById('maintenance-announcer');
       let remaining = 15 * 60; // 15 minutes
+      const total = remaining;
       const timer = setInterval(() => {
         remaining -= 1;
         if (remaining <= 0) {
@@ -74,6 +93,12 @@
         const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
         const seconds = String(remaining % 60).padStart(2, '0');
         countdownEl.textContent = `00:${minutes}:${seconds}`;
+        const done = Math.round(((total - remaining) / total) * 100);
+        progressEl.style.width = done + '%';
+        progressbar.setAttribute('aria-valuenow', (total - remaining).toString());
+        if (remaining % 60 === 0 && announcer) {
+          announcer.textContent = `Còn ${parseInt(minutes,10)} phút`;
+        }
       }, 1000);
     });
   </script>

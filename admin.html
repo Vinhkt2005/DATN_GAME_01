@@ -29,65 +29,127 @@
   </script>
 </head>
 <body class="bg-brand-bg text-brand-white" data-page="admin">
-  <div data-component="header"></div>
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
     <div data-component="breadcrumbs" data-trail='[{"href":"admin.html","label":"Quản trị"}]'></div>
+    <div class="rounded-3xl border border-white/5 bg-brand-surface/70 p-4 flex flex-wrap items-center gap-3 justify-between" id="admin-topbar">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-brand-red to-brand-white flex items-center justify-center text-black font-extrabold">A</span>
+        <div>
+          <p class="text-sm font-semibold">DarkMarket Admin</p>
+          <p class="text-xs text-brand-gray">Nhanh – rõ – an toàn</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 flex-1 min-w-[240px]">
+        <div class="relative flex-1">
+          <input id="admin-global-search" placeholder="Tìm nhanh: sản phẩm, đơn, mã… (/ để tìm)" class="w-full bg-brand-bg/60 border border-white/10 rounded-2xl px-4 py-2 text-sm" />
+          <div id="admin-search-suggest" class="absolute mt-2 left-0 right-0 hidden rounded-2xl border border-white/10 bg-brand-surface/95 backdrop-blur text-sm overflow-hidden z-20"></div>
+        </div>
+        <div class="relative">
+          <button id="admin-create" class="px-4 py-2 rounded-2xl border border-white/10 text-sm">Tạo mới</button>
+          <div id="admin-create-menu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl border border-white/10 bg-brand-surface/95 text-sm overflow-hidden">
+            <a href="admin-products.html" class="block w-full text-left px-4 py-2 hover:bg-white/5">Sản phẩm</a>
+            <a href="admin-orders.html" class="block w-full text-left px-4 py-2 hover:bg-white/5">Đơn hàng</a>
+            <a href="admin-coupons.html" class="block w-full text-left px-4 py-2 hover:bg-white/5">Mã giảm giá</a>
+            <a href="admin-banners.html" class="block w-full text-left px-4 py-2 hover:bg-white/5">Banner</a>
+            <a href="admin-categories.html" class="block w-full text-left px-4 py-2 hover:bg-white/5">Danh mục</a>
+          </div>
+        </div>
+        <button id="admin-notify" class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center"><i data-lucide="bell"></i></button>
+        <div class="relative">
+          <button id="admin-avatar" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="user"></i></button>
+          <div id="admin-avatar-menu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl border border-white/10 bg-brand-surface/95 text-sm overflow-hidden">
+            <button data-profile class="block w-full text-left px-4 py-2 hover:bg-white/5">Hồ sơ</button>
+            <button data-lock class="block w-full text-left px-4 py-2 hover:bg-white/5">Khóa màn hình</button>
+            <button data-logout class="block w-full text-left px-4 py-2 hover:bg-white/5">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <section class="grid lg:grid-cols-[260px_1fr] gap-8">
       <aside class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
         <h2 class="text-lg font-semibold">Bảng điều khiển</h2>
         <nav class="space-y-2 text-sm">
-          <a href="#" class="block px-4 py-2 rounded-2xl bg-brand-bg/70 border border-brand-red/40">Tổng quan</a>
-          <a href="#" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Đơn hàng</a>
-          <a href="#" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Quản lý tài khoản</a>
-          <a href="#" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Khuyến mãi</a>
+          <a href="admin.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/70 border border-brand-red/40">Tổng quan</a>
+          <a href="admin-products.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Sản phẩm</a>
+          <a href="admin-orders.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Đơn hàng <span class="ml-2 text-amber-400" id="badge-orders">0</span></a>
+          <a href="admin-users.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Người dùng</a>
+          <a href="admin-coupons.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Mã giảm giá</a>
+          <a href="admin-categories.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Danh mục/Thẻ</a>
+          <a href="admin-banners.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Banners/Media</a>
+          <a href="admin-reviews.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Đánh giá & Hỏi đáp</a>
+          <a href="admin-support.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hỗ trợ (Tickets) <span class="ml-2 text-emerald-400" id="badge-tickets">3</span></a>
+          <a href="admin-wallet.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Ví & Giao dịch</a>
+          <a href="admin-refunds.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hoàn tiền/Payouts</a>
+          <a href="admin-risk.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Rủi ro/Fraud</a>
+          <a href="admin-settings.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Cấu hình</a>
+          <a href="admin-system.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Hệ thống/Health</a>
+          <a href="admin-audit.html" class="block px-4 py-2 rounded-2xl bg-brand-bg/40 border border-white/10">Nhật ký/Audit</a>
         </nav>
       </aside>
       <section class="space-y-6">
-        <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
-          <div class="flex flex-wrap items-center gap-6">
-            <div>
-              <p class="text-xs text-brand-gray">Doanh thu tháng này</p>
-              <p class="text-3xl font-bold">72.4 triệu</p>
-            </div>
-            <div>
-              <p class="text-xs text-brand-gray">Đơn hoàn thành</p>
-              <p class="text-3xl font-bold">1.582</p>
-            </div>
-            <div>
-              <p class="text-xs text-brand-gray">Tỉ lệ hoàn tiền</p>
-              <p class="text-3xl font-bold">0.6%</p>
-            </div>
-          </div>
-          <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <article id="admin-dashboard" class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis">
             <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
-              <p class="text-brand-gray">Top nền tảng</p>
-              <ul class="mt-3 space-y-2">
-                <li class="flex items-center justify-between"><span>Valorant</span><span>34%</span></li>
-                <li class="flex items-center justify-between"><span>Steam</span><span>28%</span></li>
-                <li class="flex items-center justify-between"><span>Genshin</span><span>19%</span></li>
-              </ul>
+              <p class="text-xs text-brand-gray">Doanh thu hôm nay</p>
+              <p class="text-2xl font-bold" id="kpi-today">—</p>
             </div>
             <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
-              <p class="text-brand-gray">Ticket hỗ trợ</p>
-              <ul class="mt-3 space-y-2">
-                <li class="flex items-center justify-between"><span>Đang xử lý</span><span>12</span></li>
-                <li class="flex items-center justify-between"><span>Đã giải quyết</span><span>134</span></li>
-                <li class="flex items-center justify-between"><span>Ưu tiên</span><span>3</span></li>
-              </ul>
+              <p class="text-xs text-brand-gray">Doanh thu 7 ngày</p>
+              <p class="text-2xl font-bold" id="kpi-7d">—</p>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <p class="text-xs text-brand-gray">Doanh thu 30 ngày</p>
+              <p class="text-2xl font-bold" id="kpi-30d">—</p>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <p class="text-xs text-brand-gray">AOV / Conversion</p>
+              <p class="text-2xl font-bold"><span id="kpi-aov">—</span> <span class="text-sm text-brand-gray">|</span> <span id="kpi-conv">—</span></p>
             </div>
           </div>
-        </article>
-        <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
-          <h2 class="text-xl font-semibold">Doanh thu 6 tháng</h2>
-          <canvas id="admin-sales-chart" height="220"></canvas>
-        </article>
-        <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
-          <h2 class="text-xl font-semibold">Nhật ký hoạt động</h2>
-          <ul class="space-y-3 text-sm">
-            <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Admin phê duyệt 24 tài khoản Valorant trong 10 phút trước.</li>
-            <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Thêm banner Flash Sale mới cho Genshin.</li>
-            <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-amber-400"></span>3 ticket ưu tiên từ khách hàng VIP đang đợi phản hồi.</li>
-          </ul>
+          <div class="grid lg:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <p class="text-sm font-semibold mb-2">Doanh thu theo tháng</p>
+              <canvas id="admin-chart-revenue" height="180"></canvas>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <p class="text-sm font-semibold mb-2">Tỉ lệ trạng thái đơn</p>
+              <canvas id="admin-chart-status" height="180"></canvas>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <p class="text-sm font-semibold mb-2">Top sản phẩm</p>
+              <canvas id="admin-chart-top-products" height="180"></canvas>
+            </div>
+          </div>
+          <div class="grid lg:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <p class="font-semibold">Đơn hàng mới</p>
+                <a href="admin-orders.html" class="text-xs text-brand-gray hover:text-brand-white">Xem tất cả</a>
+              </div>
+              <ul class="divide-y divide-white/5" id="admin-latest-orders"></ul>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <p class="font-semibold">Ticket hỗ trợ</p>
+                <a href="admin-support.html" class="text-xs text-brand-gray hover:text-brand-white">Xem</a>
+              </div>
+              <ul class="divide-y divide-white/5" id="admin-latest-tickets"></ul>
+            </div>
+            <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <p class="font-semibold">Review chờ duyệt</p>
+                <a href="admin-reviews.html" class="text-xs text-brand-gray hover:text-brand-white">Quản lý</a>
+              </div>
+              <ul class="divide-y divide-white/5" id="admin-pending-reviews"></ul>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4 text-sm">
+            <div class="flex items-center justify-between mb-2">
+              <p class="font-semibold">Cảnh báo hệ thống</p>
+              <span class="text-xs text-brand-gray" id="admin-warning-count">0</span>
+            </div>
+            <ul class="divide-y divide-white/5" id="admin-warnings"></ul>
+          </div>
         </article>
       </section>
     </section>
@@ -105,7 +167,7 @@
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
-  <script defer src="assets/js/mock-data.js"></script>
+  
   <script defer src="assets/js/components.js"></script>
   <script defer src="assets/js/cart.js"></script>
   <script defer src="assets/js/forms.js"></script>

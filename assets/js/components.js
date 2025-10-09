@@ -26,10 +26,11 @@
 
   function buildHeader() {
     return `
-      <header class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-white/5">
+      <a href="#main-content" class="visually-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">Bỏ qua đến nội dung</a>
+            <header id="site-header" class="fixed top-0 inset-x-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-6">
-          <a href="index.html" class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-3xl bg-gradient-to-br from-brand-red to-brand-white flex items-center justify-center shadow-glow">
+          <a href="index.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">
+            <span class="w-[44px] h-[44px] rounded-3xl bg-gradient-to-br from-brand-red to-brand-white flex items-center justify-center shadow-glow">
               <i data-lucide="flame" class="text-xl"></i>
             </span>
             <div>
@@ -40,22 +41,58 @@
           <nav class="hidden lg:flex items-center gap-6 text-sm">
             ${[
               { href: 'index.html', label: 'Trang chủ' },
-              { href: 'catalog.html', label: 'Danh mục' },
+              { href: 'category.html', label: 'Danh mục' },
               { href: 'topup.html', label: 'Nạp tiền' },
-              { href: 'catalog.html#promos', label: 'Khuyến mãi' },
+              { href: 'category.html#promos', label: 'Khuyến mãi' },
               { href: 'support.html', label: 'Hỗ trợ' }
-            ].map(link => `<a class="hover:text-brand-red transition" href="${link.href}">${link.label}</a>`).join('')}
+            ].map(link => `<a class="hover:text-brand-red transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" href="${link.href}">${link.label}</a>`).join('')}
           </nav>
           <div class="flex items-center gap-4">
-            <div class="hidden md:block w-64" x-data="searchBox()">
+            <div class="hidden md:block w-64" x-data="searchBox()" x-init="init()" @keydown.escape.stop.prevent="closeList" @click.outside="closeList">
               <div class="relative">
-                <input x-model="keyword" @input="onInput" type="text" placeholder="Tìm kiếm tài khoản..." class="w-full bg-brand-surface/70 border border-white/5 rounded-2xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red"/>
+                <label for="header-search" class="sr-only">Tìm kiếm tài khoản</label>
+                <input
+                  id="header-search"
+                  x-ref="input"
+                  x-model="keyword"
+                  @input="handleInput"
+                  @focus="openList"
+                  @keydown.down.prevent="highlightNext"
+                  @keydown.up.prevent="highlightPrev"
+                  @keydown.enter.prevent="confirmSelection"
+                  type="text"
+                  placeholder="Tìm kiếm tài khoản..."
+                  class="w-full bg-brand-surface/70 border border-white/5 rounded-2xl px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  role="combobox"
+                  :aria-expanded="isOpen"
+                  aria-haspopup="listbox"
+                  aria-autocomplete="list"
+                  aria-controls="header-search-suggestions"
+                  :aria-activedescendant="activeDescendant"
+                />
                 <i data-lucide="search" class="w-4 h-4 text-brand-gray absolute right-4 top-1/2 -translate-y-1/2"></i>
               </div>
-              <template x-if="suggestions.length">
-                <div class="absolute mt-2 w-full rounded-2xl border border-white/5 bg-brand-surface/95 backdrop-blur shadow-lg overflow-hidden">
-                  <template x-for="item in suggestions" :key="item.id">
-                    <a :href="'product.html?id=' + item.id" class="block px-4 py-2 text-sm hover:bg-white/5">
+              <template x-if="isOpen">
+                <div
+                  id="header-search-suggestions"
+                  role="listbox"
+                  class="absolute mt-2 w-full rounded-2xl border border-white/5 bg-brand-surface/95 backdrop-blur shadow-lg overflow-hidden z-20"
+                  aria-live="polite"
+                >
+                  <template x-if="showingRecent">
+                    <div class="px-4 py-2 text-xs text-brand-gray">Tìm gần đây</div>
+                  </template>
+                  <template x-for="(item, index) in suggestions" :key="item.id">
+                    <a
+                      href="category.html"
+                      role="option"
+                      :id="'header-suggestion-' + item.id"
+                      :aria-selected="highlightedIndex === index"
+                      class="block px-4 py-3 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                      :class="highlightedIndex === index ? 'bg-white/10 text-brand-white' : 'hover:bg-white/5'"
+                      @mouseenter="setHighlight(index)"
+                      @mousemove="setHighlight(index)"
+                    >
                       <p class="font-medium" x-text="item.name"></p>
                       <p class="text-xs text-brand-gray" x-text="formatPrice(item.price)"></p>
                     </a>
@@ -63,15 +100,15 @@
                 </div>
               </template>
             </div>
-            <button id="open-cart" class="relative w-10 h-10 rounded-3xl bg-brand-surface border border-white/5 flex items-center justify-center hover:scale-105 transition">
+            <button id="open-cart" class="relative w-[44px] h-[44px] rounded-3xl bg-brand-surface border border-white/5 flex items-center justify-center hover:scale-105 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" aria-haspopup="dialog" aria-controls="mini-cart" aria-expanded="false">
               <i data-lucide="shopping-cart"></i>
-              <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-red text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+              <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-red text-white text-xs w-5 h-5 rounded-full flex items-center justify-center" aria-live="polite">0</span>
             </button>
-            <a href="auth.html" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow">
+            <a href="auth.html" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">
               <i data-lucide="user"></i>
               <span>Đăng nhập</span>
             </a>
-            <button class="lg:hidden w-10 h-10 rounded-3xl bg-brand-surface border border-white/5 flex items-center justify-center" data-mobile-toggle>
+            <button class="lg:hidden w-[44px] h-[44px] rounded-3xl bg-brand-surface border border-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" data-mobile-toggle aria-expanded="false" aria-controls="mobile-menu">
               <i data-lucide="menu"></i>
             </button>
           </div>
@@ -80,11 +117,11 @@
           <nav class="px-6 pb-6 space-y-2 text-sm">
             ${[
               { href: 'index.html', label: 'Trang chủ' },
-              { href: 'catalog.html', label: 'Danh mục' },
+              { href: 'category.html', label: 'Danh mục' },
               { href: 'topup.html', label: 'Nạp tiền' },
-              { href: 'catalog.html#promos', label: 'Khuyến mãi' },
+              { href: 'category.html#promos', label: 'Khuyến mãi' },
               { href: 'support.html', label: 'Hỗ trợ' }
-            ].map(link => `<a class="block px-4 py-3 rounded-2xl bg-brand-surface/60 border border-white/5" href="${link.href}">${link.label}</a>`).join('')}
+            ].map(link => `<a class="block px-4 py-3 rounded-2xl bg-brand-surface/60 border border-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" href="${link.href}">${link.label}</a>`).join('')}
           </nav>
         </div>
       </header>
@@ -98,12 +135,12 @@
           <div>
             <h3 class="text-lg font-semibold mb-3">DarkMarket.gg</h3>
             <p class="text-sm text-brand-gray">Nền tảng giao dịch tài khoản game bảo mật đa tầng, tích hợp xác thực hai lớp và hệ thống reveal thông tin một lần.</p>
-            <div class="flex items-center gap-3 mt-4">
-              <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="facebook"></i></a>
-              <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="instagram"></i></a>
-              <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="youtube"></i></a>
-            </div>
+             <div class="flex items-center gap-3 mt-4">
+            <a href="#" class="w-[44px] h-[44px] rounded-full bg-white/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" aria-label="Facebook DarkMarket.gg"><i data-lucide="facebook"></i></a>
+            <a href="#" class="w-[44px] h-[44px] rounded-full bg-white/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" aria-label="Instagram DarkMarket.gg"><i data-lucide="instagram"></i></a>
+            <a href="#" class="w-[44px] h-[44px] rounded-full bg-white/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" aria-label="YouTube DarkMarket.gg"><i data-lucide="youtube"></i></a>
           </div>
+        </div>
           <div>
             <h4 class="text-sm font-semibold uppercase tracking-wide text-brand-gray mb-4">Điều hướng</h4>
             <ul class="space-y-2 text-sm">
@@ -121,11 +158,11 @@
               <li>Discord: discord.gg/darkmarket</li>
             </ul>
             <div class="mt-4 flex gap-2 opacity-80">
-              <img src="assets/img/pay-visa.png" alt="Visa" class="h-8 object-contain"/>
-              <img src="assets/img/pay-momo.png" alt="Momo" class="h-8 object-contain"/>
-              <img src="assets/img/pay-zalopay.png" alt="ZaloPay" class="h-8 object-contain"/>
-            </div>
+              <img src="assets/img/pay-visa.png" alt="Visa" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
+              <img src="assets/img/pay-momo.png" alt="Momo" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
+              <img src="assets/img/pay-zalopay.png" alt="ZaloPay" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
           </div>
+        </div>
           <div>
             <h4 class="text-sm font-semibold uppercase tracking-wide text-brand-gray mb-4">Newsletter</h4>
             <form id="newsletter-form" class="space-y-3">
@@ -144,10 +181,10 @@
 
   function buildMiniCart() {
     return `
-      <div id="mini-cart" class="fixed inset-y-0 right-0 w-full max-w-md bg-brand-surface border-l border-white/5 shadow-glow translate-x-full transition-transform duration-300 z-50 flex flex-col">
+      <div id="mini-cart" class="fixed inset-y-0 right-0 w-full max-w-md bg-brand-surface border-l border-white/5 shadow-glow translate-x-full transition-transform duration-300 z-50 flex flex-col" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" aria-hidden="true" tabindex="-1">
         <div class="px-6 py-5 border-b border-white/5 flex items-center justify-between">
-          <h3 class="text-lg font-semibold">Giỏ hàng</h3>
-          <button id="close-cart" class="w-10 h-10 rounded-3xl bg-white/5 flex items-center justify-center">
+          <h3 class="text-lg font-semibold" id="mini-cart-title">Giỏ hàng</h3>
+          <button id="close-cart" class="w-[44px] h-[44px] rounded-3xl bg-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" aria-label="Đóng giỏ hàng">
             <i data-lucide="x"></i>
           </button>
         </div>
@@ -157,10 +194,10 @@
             <span class="text-brand-gray">Tạm tính</span>
             <span id="mini-cart-subtotal" class="font-semibold"></span>
           </div>
-          <button class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black font-semibold shadow-glow" onclick="window.location.href='checkout.html'">Thanh toán</button>
+          <button class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black font-semibold shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" onclick="window.location.href='checkout.html'">Thanh toán</button>
         </div>
       </div>
-      <div id="mini-cart-overlay" class="fixed inset-0 bg-black/60 hidden z-40"></div>
+      <div id="mini-cart-overlay" class="fixed inset-0 bg-black/60 hidden z-40" aria-hidden="true" role="presentation"></div>
     `;
   }
 
@@ -186,13 +223,42 @@
     }
     document.querySelectorAll('[data-component="breadcrumbs"]').forEach(injectBreadcrumbs);
 
+    // Adjust body padding to avoid layout shift with fixed header
+    const headerEl = document.getElementById('site-header');
+    const applyHeaderOffset = () => {
+      if (!headerEl) return;
+      const h = headerEl.offsetHeight || 0;
+      document.body.style.paddingTop = h ? h + 'px' : '';
+    };
+    applyHeaderOffset();
+    window.addEventListener('resize', () => {
+      clearTimeout(window.__hdrTimer);
+      window.__hdrTimer = setTimeout(applyHeaderOffset, 100);
+    });
+
     const mobileToggle = document.querySelector('[data-mobile-toggle]');
-    if (mobileToggle) {
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileToggle && mobileMenu) {
+      mobileMenu.setAttribute('aria-hidden', 'true');
       mobileToggle.addEventListener('click', () => {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+        mobileMenu.setAttribute('aria-hidden', String(isHidden));
       });
     }
-
+    
     document.dispatchEvent(new CustomEvent('components:ready'));
   };
+
+  // Fallback auto-init: ensure header/footer are mounted even if other scripts fail
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      const headerHost = document.querySelector('[data-component="header"]');
+      const footerHost = document.querySelector('[data-component="footer"]');
+      const notMounted = (el) => !!el && el.children.length === 0;
+      if ((notMounted(headerHost) || notMounted(footerHost)) && typeof window.initComponents === 'function') {
+        window.initComponents();
+      }
+    } catch {}
+  });
 })();
