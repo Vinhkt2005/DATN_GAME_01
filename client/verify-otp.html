@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xác thực OTP — DarkMarket.gg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/themes/dark.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <link rel="stylesheet" href="../assets/css/custom.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { bg:'#0A0A0B', surface:'#1C1C1E', red:'#FF2D2D', redDark:'#D61F1F', white:'#F5F5F5', gray:'#A3A3A3' }
+        },
+        boxShadow: { glow:'0 0 24px rgba(255,45,45,.25)' },
+        borderRadius: { '2xl':'1rem','3xl':'1.25rem' }
+      }
+    }
+  }
+  </script>
+  <script>
+    document.documentElement.classList.add('dark');
+  </script>
+</head>
+<body class="bg-brand-bg text-brand-white" data-page="verify-otp">
+  <main id="main-content" class="min-h-screen flex items-center justify-center p-6" x-cloak>
+    <div class="w-full max-w-md">
+      <div class="mb-6 text-center">
+        <div class="inline-flex items-center justify-center w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-brand-red to-brand-white shadow-glow">
+          <i data-lucide="shield-check" class="text-black"></i>
+        </div>
+        <h1 class="mt-4 text-2xl font-bold">Xác thực OTP</h1>
+        <p class="mt-1 text-sm text-brand-gray">Nhập mã 6 chữ số được gửi tới email của bạn.</p>
+      </div>
+      <div class="rounded-3xl border border-white/5 bg-brand-surface/70 p-8 space-y-6">
+        <form id="otp-form" class="space-y-4 text-sm">
+          <div>
+            <label for="otp-code" class="block text-xs text-brand-gray mb-2">Mã OTP</label>
+            <input id="otp-code" type="text" inputmode="numeric" pattern="\\d{6}" maxlength="6" class="w-full tracking-widest text-center text-lg bg-brand-bg border border-white/10 rounded-2xl px-4 py-3 focus-visible:ring-2 focus-visible:ring-brand-red" placeholder="_ _ _ _ _ _" aria-describedby="otp-hint" required />
+            <p id="otp-hint" class="mt-2 text-xs text-brand-gray">Nhập đủ 6 số. Ví dụ: 123456</p>
+          </div>
+          <button class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold">Xác nhận</button>
+        </form>
+        <div class="flex items-center justify-between text-xs text-brand-gray">
+          <a href="forgot-password.html" class="hover:text-brand-red">Quay lại nhập email</a>
+          <button id="otp-resend" class="text-left hover:text-brand-red" type="button">Gửi lại mã (60s)</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script defer src="https://unpkg.com/@popperjs/core@2"></script>
+  <script defer src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/duration.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
+  
+  <script defer src="../assets/js/forms.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  <script>
+    // Initialize verify OTP page functionality
+    if (window.initVerifyOTPPage) {
+      window.initVerifyOTPPage();
+    }
+  </script>
+</body>
+</html>

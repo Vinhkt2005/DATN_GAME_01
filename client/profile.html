@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ & bảo mật — DarkMarket.gg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/themes/dark.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <link rel="stylesheet" href="../assets/css/custom.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { bg:'#0A0A0B', surface:'#1C1C1E', red:'#FF2D2D', redDark:'#D61F1F', white:'#F5F5F5', gray:'#A3A3A3' }
+        },
+        boxShadow: { glow:'0 0 24px rgba(255,45,45,.25)' },
+        borderRadius: { '2xl':'1rem','3xl':'1.25rem' }
+      }
+    }
+  }
+  </script>
+</head>
+<body class="bg-brand-bg text-brand-white" data-page="profile">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-surface focus:border focus:border-white/10">Bỏ qua tới nội dung chính</a>
+  <div data-component="header"></div>
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div aria-live="polite" class="sr-only" id="profile-announcer"></div>
+    <noscript>
+      <div class="rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-300 text-sm p-3">Một số tính năng (mask số điện thoại, toast) cần JavaScript để hoạt động.</div>
+    </noscript>
+    <div data-component="breadcrumbs" data-trail='[{"href":"profile.html","label":"Hồ sơ"}]'></div>
+    <section class="grid lg:grid-cols-[320px_1fr] gap-10">
+      <aside class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-6">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-brand-red to-brand-white flex items-center justify-center text-black font-semibold">GV</div>
+          <div>
+            <p class="font-semibold">Game Vip</p>
+            <p class="text-xs text-brand-gray">Thành viên VIP</p>
+          </div>
+        </div>
+        <nav class="space-y-3 text-sm">
+          <a href="#" class="block px-4 py-3 rounded-2xl bg-brand-bg/70 border border-brand-red/40">Tổng quan</a>
+          <a href="#" class="block px-4 py-3 rounded-2xl bg-brand-bg/40 border border-white/10">Bảo mật 2 lớp</a>
+          <a href="#" class="block px-4 py-3 rounded-2xl bg-brand-bg/40 border border-white/10">Thiết bị tin cậy</a>
+          <a href="#" class="block px-4 py-3 rounded-2xl bg-brand-bg/40 border border-white/10">Ví nội bộ</a>
+        </nav>
+      </aside>
+      <section class="space-y-6">
+        <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-semibold">Thông tin cá nhân</h2>
+              <p class="text-xs text-brand-gray">Chỉnh sửa hồ sơ, liên hệ và cài đặt bảo mật.</p>
+            </div>
+            <button class="px-4 py-2 text-xs rounded-2xl border border-white/10" onclick="showToast('Đã lưu thay đổi hồ sơ (mô phỏng).', 'success')">Lưu</button>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <label class="space-y-2">
+              <span class="text-xs text-brand-gray">Tên hiển thị</span>
+              <input type="text" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3" value="Game Vip" />
+            </label>
+            <label class="space-y-2">
+              <span class="text-xs text-brand-gray">Email</span>
+              <input type="email" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3" value="vip@darkmarket.gg" />
+            </label>
+            <label class="space-y-2">
+              <span class="text-xs text-brand-gray">Số điện thoại</span>
+              <input type="tel" data-mask="phone" class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3" value="0987 123 456" />
+            </label>
+            <label class="space-y-2">
+              <span class="text-xs text-brand-gray">Bảo mật</span>
+              <select class="w-full bg-brand-bg border border-white/10 rounded-2xl px-4 py-3">
+                <option>OTP Email</option>
+                <option>App DarkGuard</option>
+              </select>
+            </label>
+          </div>
+        </article>
+        <article class="rounded-3xl border border-white/5 bg-brand-surface/70 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-semibold">Thiết bị đăng nhập gần đây</h2>
+            <button class="px-4 py-2 text-xs rounded-2xl border border-white/10" onclick="showToast('Đã đăng xuất tất cả thiết bị.', 'warning')">Đăng xuất tất cả</button>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between rounded-2xl bg-brand-bg/60 border border-white/5 px-4 py-3">
+              <div>
+                <p class="font-semibold">Chrome — Windows 11</p>
+                <p class="text-xs text-brand-gray">Hà Nội, Việt Nam · 2 giờ trước</p>
+              </div>
+              <button class="text-xs text-brand-gray" onclick="showToast('Đã xóa thiết bị khỏi danh sách tin cậy.', 'info')">Xóa</button>
+            </div>
+            <div class="flex items-center justify-between rounded-2xl bg-brand-bg/60 border border-white/5 px-4 py-3">
+              <div>
+                <p class="font-semibold">Safari — iOS 17</p>
+                <p class="text-xs text-brand-gray">TP.HCM, Việt Nam · 1 ngày trước</p>
+              </div>
+              <button class="text-xs text-brand-gray" onclick="showToast('Đã xóa thiết bị khỏi danh sách tin cậy.', 'info')">Xóa</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script defer src="https://unpkg.com/@popperjs/core@2"></script>
+  <script defer src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/duration.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
+  
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/cart.js"></script>
+  <script defer src="../assets/js/forms.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  
+  <script>
+    // Initialize profile page functionality
+    if (window.initProfilePage) {
+      window.initProfilePage();
+    }
+  </script>
+</body>
+</html>

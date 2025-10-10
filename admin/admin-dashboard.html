@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản trị — Tổng quan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/custom.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-brand-bg text-brand-white" data-page="admin">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div data-component="breadcrumbs" data-trail='[{"href":"admin-dashboard.html","label":"Quản trị"}]'></div>
+    <section class="grid lg:grid-cols-3 gap-4">
+      <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+        <p class="text-sm font-semibold mb-2">Doanh thu theo tháng</p>
+        <canvas id="admin-chart-revenue" height="180"></canvas>
+      </div>
+      <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+        <p class="text-sm font-semibold mb-2">Tỉ lệ trạng thái đơn</p>
+        <canvas id="admin-chart-status" height="180"></canvas>
+      </div>
+      <div class="rounded-2xl border border-white/5 bg-brand-bg/60 p-4">
+        <p class="text-sm font-semibold mb-2">Top sản phẩm</p>
+        <canvas id="admin-chart-top-products" height="180"></canvas>
+      </div>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+</body>
+</html>
+
+

@@ -24,12 +24,38 @@
     }
   };
 
+  function getBasePath() {
+    try {
+      const p = (window.location && window.location.pathname) || '';
+      console.log('Current path:', p);
+      
+      // Check if we're in client or admin folder
+      const isInClient = p.includes('/client/');
+      const isInAdmin = p.includes('/admin/');
+      
+      let base = '';
+      if (isInClient || isInAdmin) {
+        base = '../';
+      }
+      
+      console.log('Is in client:', isInClient);
+      console.log('Is in admin:', isInAdmin);
+      console.log('Base path:', base);
+      
+      return base;
+    } catch (e) { 
+      console.error('Error calculating base path:', e);
+      return ''; 
+    }
+  }
+
   function buildHeader() {
+    const base = getBasePath();
     return `
       <a href="#main-content" class="visually-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">Bỏ qua đến nội dung</a>
             <header id="site-header" class="fixed top-0 inset-x-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-6">
-          <a href="index.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">
+          <a href="${base}client/index.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">
             <span class="w-[44px] h-[44px] rounded-3xl bg-gradient-to-br from-brand-red to-brand-white flex items-center justify-center shadow-glow">
               <i data-lucide="flame" class="text-xl"></i>
             </span>
@@ -40,12 +66,12 @@
           </a>
           <nav class="hidden lg:flex items-center gap-6 text-sm">
             ${[
-              { href: 'index.html', label: 'Trang chủ' },
-              { href: 'category.html', label: 'Danh mục' },
-              { href: 'topup.html', label: 'Nạp tiền' },
-              { href: 'category.html#promos', label: 'Khuyến mãi' },
-              { href: 'support.html', label: 'Hỗ trợ' }
-            ].map(link => `<a class="hover:text-brand-red transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" href="${link.href}">${link.label}</a>`).join('')}
+              { href: `${base}client/index.html`, label: 'Trang chủ' },
+              { href: `${base}client/category.html`, label: 'Danh mục' },
+              { href: `${base}client/topup.html`, label: 'Nạp tiền' },
+              { href: `${base}client/category.html#promos`, label: 'Khuyến mãi' },
+              { href: `${base}client/support.html`, label: 'Hỗ trợ' }
+            ].map(link => `<a class=\"hover:text-brand-red transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black\" href=\"${link.href}\">${link.label}</a>`).join('')}
           </nav>
           <div class="flex items-center gap-4">
             <div class="hidden md:block w-64" x-data="searchBox()" x-init="init()" @keydown.escape.stop.prevent="closeList" @click.outside="closeList">
@@ -84,7 +110,7 @@
                   </template>
                   <template x-for="(item, index) in suggestions" :key="item.id">
                     <a
-                      href="category.html"
+                      href="${base}client/category.html"
                       role="option"
                       :id="'header-suggestion-' + item.id"
                       :aria-selected="highlightedIndex === index"
@@ -104,7 +130,7 @@
               <i data-lucide="shopping-cart"></i>
               <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-red text-white text-xs w-5 h-5 rounded-full flex items-center justify-center" aria-live="polite">0</span>
             </button>
-            <a href="auth.html" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">
+            <a href="${base}client/login.html" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black">
               <i data-lucide="user"></i>
               <span>Đăng nhập</span>
             </a>
@@ -116,12 +142,12 @@
         <div class="lg:hidden hidden" id="mobile-menu">
           <nav class="px-6 pb-6 space-y-2 text-sm">
             ${[
-              { href: 'index.html', label: 'Trang chủ' },
-              { href: 'category.html', label: 'Danh mục' },
-              { href: 'topup.html', label: 'Nạp tiền' },
-              { href: 'category.html#promos', label: 'Khuyến mãi' },
-              { href: 'support.html', label: 'Hỗ trợ' }
-            ].map(link => `<a class="block px-4 py-3 rounded-2xl bg-brand-surface/60 border border-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" href="${link.href}">${link.label}</a>`).join('')}
+              { href: `${base}client/index.html`, label: 'Trang chủ' },
+              { href: `${base}client/category.html`, label: 'Danh mục' },
+              { href: `${base}client/topup.html`, label: 'Nạp tiền' },
+              { href: `${base}client/category.html#promos`, label: 'Khuyến mãi' },
+              { href: `${base}client/support.html`, label: 'Hỗ trợ' }
+            ].map(link => `<a class=\"block px-4 py-3 rounded-2xl bg-brand-surface/60 border border-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black\" href=\"${link.href}\">${link.label}</a>`).join('')}
           </nav>
         </div>
       </header>
@@ -129,6 +155,7 @@
   }
 
   function buildFooter() {
+    const base = (typeof window !== 'undefined' && window.location && window.location.pathname && window.location.pathname.includes('/client/')) ? '../' : '';
     return `
       <footer class="border-t border-white/5 bg-brand-surface/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-4">
@@ -144,10 +171,10 @@
           <div>
             <h4 class="text-sm font-semibold uppercase tracking-wide text-brand-gray mb-4">Điều hướng</h4>
             <ul class="space-y-2 text-sm">
-              <li><a href="policy.html" class="hover:text-brand-red">Chính sách & bảo hành</a></li>
-              <li><a href="support.html" class="hover:text-brand-red">Trung tâm hỗ trợ</a></li>
-              <li><a href="orders.html" class="hover:text-brand-red">Đơn hàng</a></li>
-              <li><a href="admin.html" class="hover:text-brand-red">Trang quản trị</a></li>
+              <li><a href="${base}client/policy.html" class="hover:text-brand-red">Chính sách & bảo hành</a></li>
+              <li><a href="${base}client/support.html" class="hover:text-brand-red">Trung tâm hỗ trợ</a></li>
+              <li><a href="${base}client/orders.html" class="hover:text-brand-red">Đơn hàng</a></li>
+              <li><a href="${base}admin/admin.html" class="hover:text-brand-red">Trang quản trị</a></li>
             </ul>
           </div>
           <div>
@@ -158,9 +185,9 @@
               <li>Discord: discord.gg/darkmarket</li>
             </ul>
             <div class="mt-4 flex gap-2 opacity-80">
-              <img src="assets/img/pay-visa.png" alt="Visa" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
-              <img src="assets/img/pay-momo.png" alt="Momo" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
-              <img src="assets/img/pay-zalopay.png" alt="ZaloPay" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
+              <img src="${base}assets/img/pay-visa.png" alt="Visa" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
+              <img src="${base}assets/img/pay-momo.png" alt="Momo" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
+              <img src="${base}assets/img/pay-zalopay.png" alt="ZaloPay" class="h-8 object-contain" loading="lazy" decoding="async" width="120" height="48"/>
           </div>
         </div>
           <div>
@@ -194,7 +221,7 @@
             <span class="text-brand-gray">Tạm tính</span>
             <span id="mini-cart-subtotal" class="font-semibold"></span>
           </div>
-          <button class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black font-semibold shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" onclick="window.location.href='checkout.html'">Thanh toán</button>
+          <button class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black font-semibold shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2 focus-visible:ring-offset-black" onclick="window.location.href='client/checkout.html'">Thanh toán</button>
         </div>
       </div>
       <div id="mini-cart-overlay" class="fixed inset-0 bg-black/60 hidden z-40" aria-hidden="true" role="presentation"></div>
@@ -203,9 +230,10 @@
 
   function injectBreadcrumbs(container) {
     const items = container.dataset.trail ? JSON.parse(container.dataset.trail) : [];
+    const base = getBasePath();
     container.innerHTML = `
       <nav class="flex items-center text-xs text-brand-gray gap-2">
-        <a href="index.html" class="hover:text-brand-red">Trang chủ</a>
+        <a href="${base}client/index.html" class="hover:text-brand-red">Trang chủ</a>
         ${items.map(item => `<span>/</span><a href="${item.href}" class="hover:text-brand-red">${item.label}</a>`).join('')}
       </nav>
     `;
@@ -222,6 +250,42 @@
       document.body.insertAdjacentHTML('beforeend', buildMiniCart());
     }
     document.querySelectorAll('[data-component="breadcrumbs"]').forEach(injectBreadcrumbs);
+
+    // Debug and fix navigation links
+    setTimeout(() => {
+      console.log('Initializing navigation...');
+      console.log('Current location:', window.location.href);
+      console.log('Current pathname:', window.location.pathname);
+      
+      const headerLinks = document.querySelectorAll('#site-header nav a[href]');
+      console.log('Found header links:', headerLinks.length);
+      
+      headerLinks.forEach((link, index) => {
+        const href = link.getAttribute('href');
+        console.log(`Header link ${index}:`, href);
+        
+        // Test if link is clickable
+        link.addEventListener('click', (e) => {
+          console.log('Header link clicked:', href);
+          console.log('Will navigate to:', window.location.origin + '/' + href);
+          // Let the browser handle navigation naturally
+        });
+      });
+
+      const mobileLinks = document.querySelectorAll('#mobile-menu a[href]');
+      console.log('Found mobile links:', mobileLinks.length);
+      
+      mobileLinks.forEach((link, index) => {
+        const href = link.getAttribute('href');
+        console.log(`Mobile link ${index}:`, href);
+        
+        link.addEventListener('click', (e) => {
+          console.log('Mobile link clicked:', href);
+          console.log('Will navigate to:', window.location.origin + '/' + href);
+          // Let the browser handle navigation naturally
+        });
+      });
+    }, 100);
 
     // Adjust body padding to avoid layout shift with fixed header
     const headerEl = document.getElementById('site-header');

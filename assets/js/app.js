@@ -1,4 +1,20 @@
 (function () {
+  // Prefix asset paths when running inside /client/ to account for nested folder
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      const p = (window.location && window.location.pathname) || '';
+      if (!p.includes('/client/')) return;
+      const prefixIfNeeded = (url) => url && url.startsWith('assets/') ? ('../' + url) : url;
+      document.querySelectorAll('link[rel="stylesheet"][href^="assets/"], script[src^="assets/"], img[src^="assets/"], source[srcset^="assets/"]')
+        .forEach((el) => {
+          if (el.tagName === 'LINK') el.href = prefixIfNeeded(el.getAttribute('href'));
+          if (el.tagName === 'SCRIPT') el.src = prefixIfNeeded(el.getAttribute('src'));
+          if (el.tagName === 'IMG') el.src = prefixIfNeeded(el.getAttribute('src'));
+          if (el.tagName === 'SOURCE') el.srcset = prefixIfNeeded(el.getAttribute('srcset'));
+        });
+      document.querySelectorAll('a[href^="assets/"]').forEach(a => { a.href = prefixIfNeeded(a.getAttribute('href')); });
+    } catch {}
+  });
   if (typeof dayjs !== 'undefined' && typeof dayjs_plugin_duration !== 'undefined') {
     dayjs.extend(dayjs_plugin_duration);
   }
@@ -3679,4 +3695,2579 @@
       window.__snapTimer = setTimeout(setupMobileSnap, 150);
     });
   });
+
+  // Login Page Functionality
+  window.initLoginPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const passwordInput = document.getElementById('login-password');
+      
+      if (!form) return; // Exit if not on login page
+      
+      // Form submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const email = (emailInput.value || '').trim();
+        const password = (passwordInput.value || '').trim();
+        const loginBtn = document.getElementById('login-btn');
+        const loginText = document.getElementById('login-text');
+        const loginLoading = document.getElementById('login-loading');
+        
+        // Validation
+        if (!email) {
+          showToast('Vui lòng nhập email hoặc số điện thoại.', 'error');
+          return;
+        }
+        
+        if (!password) {
+          showToast('Vui lòng nhập mật khẩu.', 'error');
+          return;
+        }
+        
+        // Check if input is email or phone
+        const isEmail = /\S+@\S+\.\S+/.test(email);
+        const isPhone = /^[0-9]{10,11}$/.test(email);
+        
+        if (!isEmail && !isPhone) {
+          showToast('Vui lòng nhập email hợp lệ hoặc số điện thoại 10-11 chữ số.', 'error');
+          return;
+        }
+        
+        // Show loading state
+        loginBtn.disabled = true;
+        loginText.classList.add('hidden');
+        loginLoading.classList.remove('hidden');
+        
+        // Simulate API call
+        setTimeout(() => {
+          showToast('Đăng nhập thành công! (mô phỏng)', 'success');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        }, 1500);
+      });
+      
+      // Social login handlers
+      const googleBtn = document.getElementById('google-login');
+      const facebookBtn = document.getElementById('facebook-login');
+      
+      if (googleBtn) {
+        googleBtn.addEventListener('click', () => {
+          showToast('Đăng nhập bằng Google (mô phỏng)', 'info');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        });
+      }
+      
+      if (facebookBtn) {
+        facebookBtn.addEventListener('click', () => {
+          showToast('Đăng nhập bằng Facebook (mô phỏng)', 'info');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        });
+      }
+    });
+  };
+
+  // Register Page Functionality
+  window.initRegisterPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      
+      const form = document.getElementById('register-form');
+      const nameInput = document.getElementById('reg-name');
+      const emailInput = document.getElementById('reg-email');
+      const phoneInput = document.getElementById('reg-phone');
+      const passwordInput = document.getElementById('reg-password');
+      const confirmPasswordInput = document.getElementById('reg-confirm-password');
+      
+      if (!form) return; // Exit if not on register page
+      
+      // Password validation indicators
+      const lengthCheck = document.getElementById('length-check');
+      const caseCheck = document.getElementById('case-check');
+      const numberCheck = document.getElementById('number-check');
+      const specialCheck = document.getElementById('special-check');
+      const matchCheck = document.getElementById('match-check');
+      
+      // Real-time password validation
+      passwordInput.addEventListener('input', () => {
+        const password = passwordInput.value;
+        
+        // Check length (8+ characters)
+        const hasLength = password.length >= 8;
+        lengthCheck.style.color = hasLength ? '#4ade80' : '#ef4444';
+        
+        // Check case (has both uppercase and lowercase)
+        const hasUppercase = /[A-Z]/.test(password);
+        const hasLowercase = /[a-z]/.test(password);
+        const hasCase = hasUppercase && hasLowercase;
+        caseCheck.style.color = hasCase ? '#4ade80' : '#ef4444';
+        
+        // Check numbers
+        const hasNumber = /[0-9]/.test(password);
+        numberCheck.style.color = hasNumber ? '#4ade80' : '#ef4444';
+        
+        // Check special characters
+        const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+        specialCheck.style.color = hasSpecial ? '#4ade80' : '#ef4444';
+        
+        // Check password match
+        checkPasswordMatch();
+      });
+      
+      // Real-time password match validation
+      confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+      
+      function checkPasswordMatch() {
+        const password = passwordInput.value;
+        const confirm = confirmPasswordInput.value;
+        const isMatch = password === confirm && password.length > 0;
+        matchCheck.style.color = isMatch ? '#4ade80' : '#ef4444';
+      }
+      
+      // Form submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = (nameInput.value || '').trim();
+        const email = (emailInput.value || '').trim();
+        const phone = (phoneInput.value || '').trim();
+        const password = (passwordInput.value || '').trim();
+        const confirmPassword = (confirmPasswordInput.value || '').trim();
+        
+        // Validation
+        if (!name) {
+          showToast('Vui lòng nhập họ và tên.', 'error');
+          return;
+        }
+        
+        if (!/\S+@\S+\.\S+/.test(email)) {
+          showToast('Email không hợp lệ.', 'error');
+          return;
+        }
+        
+        if (!/^[0-9]{10,11}$/.test(phone)) {
+          showToast('Số điện thoại phải có 10-11 chữ số.', 'error');
+          return;
+        }
+        
+        if (password.length < 8) {
+          showToast('Mật khẩu phải có ít nhất 8 ký tự.', 'error');
+          return;
+        }
+        
+        if (!/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
+          showToast('Mật khẩu phải có cả chữ hoa và chữ thường.', 'error');
+          return;
+        }
+        
+        if (!/[0-9]/.test(password)) {
+          showToast('Mật khẩu phải có ít nhất 1 số.', 'error');
+          return;
+        }
+        
+        if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+          showToast('Mật khẩu phải có ít nhất 1 ký tự đặc biệt (!@#$%^&*).', 'error');
+          return;
+        }
+        
+        if (password !== confirmPassword) {
+          showToast('Mật khẩu xác nhận không khớp.', 'error');
+          return;
+        }
+        
+        // Show loading state
+        const registerBtn = document.getElementById('register-btn');
+        const registerText = document.getElementById('register-text');
+        const registerLoading = document.getElementById('register-loading');
+        
+        registerBtn.disabled = true;
+        registerText.classList.add('hidden');
+        registerLoading.classList.remove('hidden');
+        
+        // Simulate API call
+        setTimeout(() => {
+          showToast('Đăng ký thành công! Vui lòng đăng nhập.', 'success');
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 1500);
+        }, 2000);
+      });
+      
+      // Social register handlers
+      const googleBtn = document.getElementById('google-register');
+      const facebookBtn = document.getElementById('facebook-register');
+      
+      if (googleBtn) {
+        googleBtn.addEventListener('click', () => {
+          showToast('Đăng ký bằng Google (mô phỏng)', 'info');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        });
+      }
+      
+      if (facebookBtn) {
+        facebookBtn.addEventListener('click', () => {
+          showToast('Đăng ký bằng Facebook (mô phỏng)', 'info');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        });
+      }
+    });
+  };
+
+  // Forgot Password Page Functionality
+  window.initForgotPasswordPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      
+      const form = document.getElementById('forgot-form');
+      const input = document.getElementById('forgot-email');
+      
+      if (!form) return; // Exit if not on forgot password page
+      
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = (input.value || '').trim();
+        if (!/\S+@\S+\.\S+/.test(email)) { 
+          showToast('Email không hợp lệ, vui lòng kiểm tra lại.', 'error'); 
+          return; 
+        }
+        showToast('Đã gửi mã OTP tới email (mô phỏng).', 'info');
+        setTimeout(() => { window.location.href = 'verify-otp.html'; }, 800);
+      });
+    });
+  };
+
+  // Verify OTP Page Functionality
+  window.initVerifyOTPPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      
+      const form = document.getElementById('otp-form');
+      const input = document.getElementById('otp-code');
+      const resendBtn = document.getElementById('otp-resend');
+
+      if (!form) return; // Exit if not on verify OTP page
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = (input.value || '').trim();
+        if (!/^\d{6}$/.test(code)) {
+          showToast('Vui lòng nhập đủ 6 số OTP.', 'error');
+          return;
+        }
+        showToast('Xác thực OTP thành công (mô phỏng).', 'success');
+        setTimeout(() => { window.location.href = 'new-password.html'; }, 600);
+      });
+
+      let left = 60;
+      const tick = () => {
+        resendBtn.textContent = `Gửi lại mã (${left}s)`;
+        resendBtn.disabled = true;
+        resendBtn.classList.add('opacity-60');
+        left--;
+        if (left < 0) {
+          resendBtn.textContent = 'Gửi lại mã';
+          resendBtn.disabled = false;
+          resendBtn.classList.remove('opacity-60');
+          return;
+        }
+        setTimeout(tick, 1000);
+      };
+      tick();
+
+      resendBtn.addEventListener('click', () => {
+        showToast('Đã gửi lại mã OTP (mô phỏng).', 'info');
+        left = 60;
+        tick();
+      });
+    });
+  };
+
+  // New Password Page Functionality
+  window.initNewPasswordPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      
+      const form = document.getElementById('new-password-form');
+      const newPwd = document.getElementById('new-password');
+      const confirmPwd = document.getElementById('confirm-password');
+
+      if (!form) return; // Exit if not on new password page
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pwd = (newPwd.value || '').trim();
+        const confirm = (confirmPwd.value || '').trim();
+        if (pwd.length < 6) {
+          showToast('Mật khẩu phải có ít nhất 6 ký tự.', 'error');
+          return;
+        }
+        if (pwd !== confirm) {
+          showToast('Mật khẩu xác nhận không khớp.', 'error');
+          return;
+        }
+        showToast('Đặt mật khẩu thành công. Vui lòng đăng nhập lại.', 'success');
+        setTimeout(() => { window.location.href = 'login.html'; }, 1000);
+      });
+    });
+  };
+
+  // Admin Product Add Page Functionality
+  window.initAdminProductAddPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      function parseNumber(v) {
+        if (!v) return 0; 
+        return Number(String(v).replace(/[^0-9]/g, '')) || 0;
+      }
+      
+      function fmtVND(n) {
+        try { 
+          return new Intl.NumberFormat('vi-VN').format(n) + '₫'; 
+        } catch { 
+          return n + '₫'; 
+        }
+      }
+      
+      const elOrigin = document.getElementById('price-origin');
+      const elDiscount = document.getElementById('discount-percent');
+      const pvOrigin = document.getElementById('preview-price-origin');
+      const pvFinal = document.getElementById('preview-price-final');
+      const pvBadge = document.getElementById('preview-discount-badge');
+      
+      if (!elOrigin) return; // Exit if not on admin product add page
+      
+      function recalc() {
+        const origin = parseNumber(elOrigin.value);
+        const pct = parseNumber(elDiscount.value);
+        
+        if (origin <= 0) { 
+          pvOrigin.classList.add('hidden'); 
+          pvBadge.classList.add('hidden'); 
+          pvFinal.textContent = ''; 
+          return; 
+        }
+        
+        if (pct > 0) {
+          const final = Math.max(0, Math.round(origin * (100 - pct) / 100));
+          pvOrigin.textContent = fmtVND(origin);
+          pvOrigin.classList.remove('hidden');
+          pvFinal.textContent = fmtVND(final);
+          pvBadge.textContent = '-' + pct + '%';
+          pvBadge.classList.remove('hidden');
+        } else {
+          pvOrigin.classList.add('hidden');
+          pvBadge.classList.add('hidden');
+          pvFinal.textContent = fmtVND(origin);
+        }
+      }
+      
+      ['input', 'change'].forEach(ev => {
+        elOrigin && elOrigin.addEventListener(ev, recalc);
+        elDiscount && elDiscount.addEventListener(ev, recalc);
+      });
+      recalc();
+      
+      // Preview multiple images
+      const input = document.getElementById('images-input');
+      const preview = document.getElementById('images-preview');
+      const inputUrls = document.getElementById('images-urls');
+      
+      function renderPreviewFromUrls(urls) {
+        if (!preview) return;
+        const list = (urls || '').split(/\n|,/).map(s => s.trim()).filter(s => /^https?:\/\//.test(s)).slice(0, 12);
+        list.forEach(url => {
+          const item = document.createElement('div');
+          item.className = 'relative';
+          item.innerHTML = '<img src="' + url + '" alt="Ảnh" class="w-full aspect-video object-cover rounded-2xl border border-white/10">';
+          preview.appendChild(item);
+        });
+      }
+      
+      function renderPreviewFromFiles(files) {
+        if (!preview) return;
+        Array.from(files || []).slice(0, 12).forEach(f => {
+          const url = URL.createObjectURL(f);
+          const item = document.createElement('div');
+          item.className = 'relative';
+          item.innerHTML = '<img src="' + url + '" alt="Ảnh" class="w-full aspect-video object-cover rounded-2xl border border-white/10">';
+          preview.appendChild(item);
+        });
+      }
+      
+      function rerenderAllPreviews() {
+        if (!preview) return; 
+        preview.innerHTML = '';
+        renderPreviewFromUrls(inputUrls ? inputUrls.value : '');
+        renderPreviewFromFiles(input ? input.files : []);
+      }
+      
+      input && input.addEventListener('change', (e) => {
+        rerenderAllPreviews();
+      });
+      
+      inputUrls && ['input', 'change', 'blur'].forEach(ev => 
+        inputUrls.addEventListener(ev, rerenderAllPreviews)
+      );
+    });
+  };
+
+  // Admin Product Edit Page Functionality
+  window.initAdminProductEditPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      function parseNumber(v) { 
+        if (!v) return 0; 
+        return Number(String(v).replace(/[^0-9]/g, '')) || 0; 
+      }
+      
+      function fmtVND(n) { 
+        try { 
+          return new Intl.NumberFormat('vi-VN').format(n) + '₫'; 
+        } catch { 
+          return n + '₫'; 
+        } 
+      }
+      
+      const elOrigin = document.getElementById('price-origin');
+      const elDiscount = document.getElementById('discount-percent');
+      const pvOrigin = document.getElementById('preview-price-origin');
+      const pvFinal = document.getElementById('preview-price-final');
+      const pvBadge = document.getElementById('preview-discount-badge');
+      
+      if (!elOrigin) return; // Exit if not on admin product edit page
+      
+      function recalc() {
+        const origin = parseNumber(elOrigin.value);
+        const pct = parseNumber(elDiscount.value);
+        
+        if (origin <= 0) { 
+          pvOrigin.classList.add('hidden'); 
+          pvBadge.classList.add('hidden'); 
+          pvFinal.textContent = ''; 
+          return; 
+        }
+        
+        if (pct > 0) {
+          const final = Math.max(0, Math.round(origin * (100 - pct) / 100));
+          pvOrigin.textContent = fmtVND(origin);
+          pvOrigin.classList.remove('hidden');
+          pvFinal.textContent = fmtVND(final);
+          pvBadge.textContent = '-' + pct + '%';
+          pvBadge.classList.remove('hidden');
+        } else {
+          pvOrigin.classList.add('hidden');
+          pvBadge.classList.add('hidden');
+          pvFinal.textContent = fmtVND(origin);
+        }
+      }
+      
+      ['input', 'change'].forEach(ev => {
+        elOrigin && elOrigin.addEventListener(ev, recalc);
+        elDiscount && elDiscount.addEventListener(ev, recalc);
+      });
+      recalc();
+
+      const input = document.getElementById('images-input');
+      const preview = document.getElementById('images-preview');
+      const inputUrls = document.getElementById('images-urls');
+      
+      function renderPreviewFromUrls(urls) {
+        if (!preview) return;
+        const list = (urls || '').split(/\n|,/).map(s => s.trim()).filter(s => /^https?:\/\//.test(s) || s.startsWith('assets/')).slice(0, 12);
+        list.forEach(url => {
+          const item = document.createElement('div');
+          item.className = 'relative';
+          item.innerHTML = '<img src="' + url + '" alt="Ảnh" class="w-full aspect-video object-cover rounded-2xl border border-white/10">';
+          preview.appendChild(item);
+        });
+      }
+      
+      function renderPreviewFromFiles(files) {
+        if (!preview) return;
+        Array.from(files || []).slice(0, 12).forEach(f => {
+          const url = URL.createObjectURL(f);
+          const item = document.createElement('div');
+          item.className = 'relative';
+          item.innerHTML = '<img src="' + url + '" alt="Ảnh" class="w-full aspect-video object-cover rounded-2xl border border-white/10">';
+          preview.appendChild(item);
+        });
+      }
+      
+      function rerenderAllPreviews() {
+        if (!preview) return; 
+        preview.innerHTML = '';
+        renderPreviewFromUrls(inputUrls ? inputUrls.value : '');
+        renderPreviewFromFiles(input ? input.files : []);
+      }
+      
+      input && input.addEventListener('change', () => { 
+        rerenderAllPreviews(); 
+      });
+      
+      inputUrls && ['input', 'change', 'blur'].forEach(ev => 
+        inputUrls.addEventListener(ev, rerenderAllPreviews)
+      );
+      rerenderAllPreviews();
+    });
+  };
+
+  // Admin Dashboard Functionality
+  window.initAdminDashboard = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize charts if Chart.js is available
+      if (typeof Chart !== 'undefined') {
+        // Revenue Chart
+        const revenueCtx = document.getElementById('admin-chart-revenue');
+        if (revenueCtx) {
+          new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+              labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'],
+              datasets: [{
+                label: 'Doanh thu (triệu VND)',
+                data: [12, 19, 3, 5, 2, 3, 8, 15, 12, 18, 22, 25],
+                borderColor: '#FF2D2D',
+                backgroundColor: 'rgba(255, 45, 45, 0.1)',
+                tension: 0.4
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  labels: {
+                    color: '#A3A3A3'
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  ticks: {
+                    color: '#A3A3A3'
+                  },
+                  grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                  }
+                },
+                x: {
+                  ticks: {
+                    color: '#A3A3A3'
+                  },
+                  grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // Status Chart
+        const statusCtx = document.getElementById('admin-chart-status');
+        if (statusCtx) {
+          new Chart(statusCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Completed', 'Processing', 'Pending', 'Cancelled'],
+              datasets: [{
+                data: [45, 25, 20, 10],
+                backgroundColor: [
+                  '#10B981',
+                  '#F59E0B',
+                  '#3B82F6',
+                  '#EF4444'
+                ]
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  labels: {
+                    color: '#A3A3A3'
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // Top Products Chart
+        const topProductsCtx = document.getElementById('admin-chart-top-products');
+        if (topProductsCtx) {
+          new Chart(topProductsCtx, {
+            type: 'bar',
+            data: {
+              labels: ['SP-001', 'SP-002', 'SP-003', 'SP-004', 'SP-005'],
+              datasets: [{
+                label: 'Số lượng bán',
+                data: [65, 59, 80, 81, 56],
+                backgroundColor: 'rgba(255, 45, 45, 0.8)'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  labels: {
+                    color: '#A3A3A3'
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  ticks: {
+                    color: '#A3A3A3'
+                  },
+                  grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                  }
+                },
+                x: {
+                  ticks: {
+                    color: '#A3A3A3'
+                  },
+                  grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                  }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      // Mock data for KPIs
+      const kpiToday = document.getElementById('kpi-today');
+      const kpi7d = document.getElementById('kpi-7d');
+      const kpi30d = document.getElementById('kpi-30d');
+      const kpiAov = document.getElementById('kpi-aov');
+      const kpiConv = document.getElementById('kpi-conv');
+
+      if (kpiToday) kpiToday.textContent = '2.5M₫';
+      if (kpi7d) kpi7d.textContent = '18.2M₫';
+      if (kpi30d) kpi30d.textContent = '75.8M₫';
+      if (kpiAov) kpiAov.textContent = '1.2M₫';
+      if (kpiConv) kpiConv.textContent = '3.2%';
+
+      // Mock data for latest orders
+      const latestOrders = document.getElementById('admin-latest-orders');
+      if (latestOrders) {
+        const orders = [
+          { id: 'DM-20251001-001', amount: '1.290.000₫', status: 'processing' },
+          { id: 'DM-20251001-002', amount: '2.450.000₫', status: 'completed' },
+          { id: 'DM-20250930-023', amount: '450.000₫', status: 'pending' }
+        ];
+        
+        latestOrders.innerHTML = orders.map(order => `
+          <li class="py-2 flex items-center justify-between">
+            <span class="text-xs">${order.id}</span>
+            <span class="text-xs font-semibold">${order.amount}</span>
+          </li>
+        `).join('');
+      }
+
+      // Mock data for latest tickets
+      const latestTickets = document.getElementById('admin-latest-tickets');
+      if (latestTickets) {
+        const tickets = [
+          { id: 'TCK-101', subject: 'Không nhận được mail xác nhận', priority: 'high' },
+          { id: 'TCK-102', subject: 'Xin đổi mật khẩu', priority: 'medium' },
+          { id: 'TCK-103', subject: 'Hỏi về sản phẩm', priority: 'low' }
+        ];
+        
+        latestTickets.innerHTML = tickets.map(ticket => `
+          <li class="py-2 flex items-center justify-between">
+            <span class="text-xs">${ticket.id}</span>
+            <span class="text-xs ${ticket.priority === 'high' ? 'text-red-400' : ticket.priority === 'medium' ? 'text-yellow-400' : 'text-green-400'}">${ticket.priority}</span>
+          </li>
+        `).join('');
+      }
+
+      // Mock data for pending reviews
+      const pendingReviews = document.getElementById('admin-pending-reviews');
+      if (pendingReviews) {
+        const reviews = [
+          { product: 'SP-001', rating: 5, user: 'Alice' },
+          { product: 'SP-002', rating: 4, user: 'Bob' },
+          { product: 'SP-003', rating: 3, user: 'Charlie' }
+        ];
+        
+        pendingReviews.innerHTML = reviews.map(review => `
+          <li class="py-2 flex items-center justify-between">
+            <span class="text-xs">${review.product}</span>
+            <span class="text-xs">${'★'.repeat(review.rating)}</span>
+          </li>
+        `).join('');
+      }
+
+      // Mock data for system warnings
+      const warnings = document.getElementById('admin-warnings');
+      const warningCount = document.getElementById('admin-warning-count');
+      if (warnings) {
+        const warningList = [
+          'Server CPU usage cao (85%)',
+          'Database connection pool gần đầy',
+          'Email queue có 150 tin nhắn chờ'
+        ];
+        
+        warnings.innerHTML = warningList.map(warning => `
+          <li class="py-2 text-xs text-yellow-400">⚠️ ${warning}</li>
+        `).join('');
+        
+        if (warningCount) {
+          warningCount.textContent = warningList.length;
+        }
+      }
+    });
+  };
+
+  // Admin Orders Page Functionality
+  window.initAdminOrdersPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('admin-order-search');
+      const statusSelect = document.getElementById('admin-order-status');
+      const orderRows = document.getElementById('admin-order-rows');
+      const drawer = document.getElementById('admin-order-drawer');
+      const drawerClose = document.getElementById('admin-order-drawer-close');
+      const drawerContent = document.getElementById('admin-order-drawer-content');
+
+      if (!searchInput) return; // Exit if not on admin orders page
+
+      // Mock orders data
+      const orders = [
+        { id: 'DM-20251001-001', date: '01/10/2025', status: 'processing', total: '1.290.000₫', customer: 'Bob' },
+        { id: 'DM-20251001-002', date: '01/10/2025', status: 'completed', total: '2.450.000₫', customer: 'Alice' },
+        { id: 'DM-20250930-023', date: '30/09/2025', status: 'pending', total: '450.000₫', customer: 'Charlie' }
+      ];
+
+      function renderOrders(filteredOrders = orders) {
+        if (!orderRows) return;
+        
+        orderRows.innerHTML = filteredOrders.map(order => `
+          <tr>
+            <td>${order.id}</td>
+            <td>${order.date}</td>
+            <td><span class="inline-flex items-center gap-1 px-2 py-1 rounded-2xl text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30">● ${order.status}</span></td>
+            <td>${order.total}</td>
+            <td><a href="admin-order-detail.html" class="px-3 py-1 rounded-2xl border border-white/10 text-xs inline-block">Chi tiết</a></td>
+          </tr>
+        `).join('');
+      }
+
+      // Search functionality
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = orders.filter(order => 
+          order.id.toLowerCase().includes(query) || 
+          order.customer.toLowerCase().includes(query)
+        );
+        renderOrders(filtered);
+      });
+
+      // Status filter
+      statusSelect.addEventListener('change', (e) => {
+        const status = e.target.value;
+        const filtered = status ? orders.filter(order => order.status === status) : orders;
+        renderOrders(filtered);
+      });
+
+      // Drawer functionality
+      if (drawerClose) {
+        drawerClose.addEventListener('click', () => {
+          drawer.classList.add('translate-x-full');
+        });
+      }
+
+      renderOrders();
+    });
+  };
+
+  // Admin Products Page Functionality
+  window.initAdminProductsPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('admin-product-search');
+      const visibilitySelect = document.getElementById('admin-product-visibility');
+      const productRows = document.getElementById('admin-product-rows');
+      const productForm = document.getElementById('admin-product-form');
+      const addBtn = document.querySelector('a[href="admin-product-add.html"]');
+      const saveBtn = document.getElementById('admin-product-save');
+      const cancelBtn = document.getElementById('admin-product-cancel');
+
+      if (!searchInput) return; // Exit if not on admin products page
+
+      // Mock products data
+      const products = [
+        { id: 'SP-001', name: 'Acc Liên Minh Huyền Thoại - Rank Bạch Kim', platform: 'Riot', visible: 'visible', price: '1.290.000₫', image: '../assets/img/cat-riot.jpg' },
+        { id: 'SP-002', name: 'Acc Genshin Impact - AR 55', platform: 'Epic', visible: 'hidden', price: '2.450.000₫', image: '../assets/img/cat-epic.jpg' }
+      ];
+
+      function renderProducts(filteredProducts = products) {
+        if (!productRows) return;
+        
+        productRows.innerHTML = filteredProducts.map(product => `
+          <tr>
+            <td></td>
+            <td>${product.id}</td>
+            <td>${product.name}</td>
+            <td><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-2xl text-xs bg-sky-500/10 text-sky-300 border border-sky-500/30">${product.platform}</span></td>
+            <td><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-2xl text-xs bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">${product.visible === 'visible' ? 'Hiển thị' : 'Ẩn'}</span></td>
+            <td>${product.price}</td>
+            <td><img src="${product.image}" alt="${product.name}" class="w-12 h-8 object-cover rounded"/></td>
+            <td class="space-x-1">
+              <a href="admin-product-edit.html" class="px-3 py-1 rounded-2xl border border-white/10 text-xs inline-block">Sửa</a>
+              <button class="px-3 py-1 rounded-2xl border border-white/10 text-xs">${product.visible === 'visible' ? 'Ẩn' : 'Hiện'}</button>
+              <button class="px-3 py-1 rounded-2xl border border-red-500/40 text-xs text-red-300">Xoá</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // Search functionality
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = products.filter(product => 
+          product.name.toLowerCase().includes(query) ||
+          product.id.toLowerCase().includes(query)
+        );
+        renderProducts(filtered);
+      });
+
+      // Visibility filter
+      visibilitySelect.addEventListener('change', (e) => {
+        const visibility = e.target.value;
+        const filtered = visibility ? products.filter(product => product.visible === visibility) : products;
+        renderProducts(filtered);
+      });
+
+      // Form toggle
+      if (addBtn && productForm) {
+        addBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          productForm.classList.remove('hidden');
+        });
+      }
+
+      if (cancelBtn && productForm) {
+        cancelBtn.addEventListener('click', () => {
+          productForm.classList.add('hidden');
+        });
+      }
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          // Mock save functionality
+          showToast('Sản phẩm đã được lưu!', 'success');
+          productForm.classList.add('hidden');
+        });
+      }
+
+      renderProducts();
+    });
+  };
+
+  // Admin Coupons Page Functionality
+  window.initAdminCouponsPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      const addBtn = document.getElementById('admin-coupon-add');
+      const form = document.getElementById('admin-coupon-form');
+      const saveBtn = document.getElementById('admin-coupon-save');
+      const exportBtn = document.getElementById('admin-coupon-export');
+      const importInput = document.getElementById('admin-coupon-import');
+      const couponRows = document.getElementById('admin-coupon-rows');
+
+      if (!addBtn) return; // Exit if not on admin coupons page
+
+      // Mock coupons data
+      const coupons = [
+        { code: 'NEW10', discount: '10%', description: 'Ưu đãi khách hàng mới' },
+        { code: 'FLASH20', discount: '20%', description: 'Flash sale 24h' }
+      ];
+
+      function renderCoupons() {
+        if (!couponRows) return;
+        
+        couponRows.innerHTML = coupons.map(coupon => `
+          <tr>
+            <td>${coupon.code}</td>
+            <td>${coupon.discount}</td>
+            <td>${coupon.description}</td>
+            <td><button class="px-3 py-1 rounded-2xl border border-white/10 text-xs">Sửa</button></td>
+          </tr>
+        `).join('');
+      }
+
+      // Form toggle
+      addBtn.addEventListener('click', () => {
+        form.classList.toggle('hidden');
+      });
+
+      // Save functionality
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          const codeInput = document.querySelector('[data-admin-c-code]');
+          const discountInput = document.querySelector('[data-admin-c-discount]');
+          const descInput = document.querySelector('[data-admin-c-desc]');
+
+          if (codeInput && discountInput && descInput) {
+            const newCoupon = {
+              code: codeInput.value,
+              discount: discountInput.value + '%',
+              description: descInput.value
+            };
+            
+            coupons.push(newCoupon);
+            renderCoupons();
+            form.classList.add('hidden');
+            
+            // Clear form
+            codeInput.value = '';
+            discountInput.value = '';
+            descInput.value = '';
+            
+            showToast('Mã giảm giá đã được thêm!', 'success');
+          }
+        });
+      }
+
+      // Export functionality
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const dataStr = JSON.stringify(coupons, null, 2);
+          const dataBlob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(dataBlob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'coupons.json';
+          link.click();
+          URL.revokeObjectURL(url);
+          showToast('Đã xuất file JSON!', 'success');
+        });
+      }
+
+      // Import functionality
+      if (importInput) {
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              try {
+                const importedCoupons = JSON.parse(e.target.result);
+                coupons.push(...importedCoupons);
+                renderCoupons();
+                showToast('Đã nhập file JSON thành công!', 'success');
+              } catch (error) {
+                showToast('Lỗi định dạng file JSON!', 'error');
+              }
+            };
+            reader.readAsText(file);
+          }
+        });
+      }
+
+      renderCoupons();
+    });
+  };
+
+  // Product Page Functionality
+  window.initProductPage = function() {
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Alpine.js data
+      if (typeof Alpine !== 'undefined') {
+        Alpine.data('productPage', () => ({
+          // Product data
+          product: {
+            id: 'valo-elite',
+            name: 'Valorant — Radiant | 67 Skin Bundle',
+            sku: 'valo-elite',
+            price: 2590000,
+            oldPrice: 3200000,
+            discount: 19,
+            rating: 5.0,
+            ratingCount: 322,
+            image: '../assets/img/pro-valorant.jpg',
+            specs: {
+              rank: 'Radiant',
+              skins: 67,
+              region: 'VN',
+              linkedEmail: 'demo@valorant.com',
+              warranty: '30 ngày'
+            }
+          },
+          
+          // Tab management
+          activeTab: 'description',
+          
+          // Q&A data
+          qaFilter: 'all',
+          qaList: [
+            {
+              id: 1,
+              title: 'Tài khoản có bảo hành không?',
+              body: 'Tôi muốn biết chính sách bảo hành của tài khoản này.',
+              answer: 'Tài khoản được bảo hành 30 ngày. Nếu có vấn đề gì, bạn có thể liên hệ hỗ trợ.',
+              createdAt: '2025-01-01',
+              answered: true
+            },
+            {
+              id: 2,
+              title: 'Có thể đổi email không?',
+              body: 'Tôi có thể đổi email liên kết với tài khoản không?',
+              answer: null,
+              createdAt: '2025-01-02',
+              answered: false
+            }
+          ],
+          
+          // Review data
+          reviews: {
+            avg: 4.8,
+            dist: { 5: 280, 4: 35, 3: 5, 2: 1, 1: 1 },
+            ratingCount: 322
+          },
+          
+          reviewForm: {
+            rating: 0,
+            content: ''
+          },
+          
+          reviewList: [
+            {
+              id: 1,
+              author: 'Alice',
+              rating: 5,
+              content: 'Tài khoản rất tốt, đúng như mô tả. Giao hàng nhanh và hỗ trợ nhiệt tình.',
+              createdAt: '2025-01-01'
+            },
+            {
+              id: 2,
+              author: 'Bob',
+              rating: 4,
+              content: 'Skin đẹp, rank cao. Chỉ có một số skin không như mong đợi.',
+              createdAt: '2025-01-02'
+            }
+          ],
+          
+          // Methods
+          init() {
+            this.initTabs();
+            this.initSwiper();
+            this.initTooltips();
+          },
+          
+          initTabs() {
+            const tabButtons = document.querySelectorAll('[role="tab"]');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach((button, index) => {
+              button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                tabButtons.forEach(btn => {
+                  btn.classList.remove('bg-brand-red', 'text-white');
+                  btn.classList.add('bg-black/30', 'text-brand-gray');
+                  btn.setAttribute('aria-selected', 'false');
+                });
+                
+                // Add active class to clicked button
+                button.classList.remove('bg-black/30', 'text-brand-gray');
+                button.classList.add('bg-brand-red', 'text-white');
+                button.setAttribute('aria-selected', 'true');
+                
+                // Hide all tab contents
+                tabContents.forEach(content => {
+                  content.classList.add('hidden');
+                });
+                
+                // Show corresponding tab content
+                if (tabContents[index]) {
+                  tabContents[index].classList.remove('hidden');
+                }
+              });
+            });
+          },
+          
+          initSwiper() {
+            if (typeof Swiper !== 'undefined') {
+              // Thumbnails swiper
+              new Swiper('.thumbnails-swiper', {
+                slidesPerView: 4,
+                spaceBetween: 10,
+                freeMode: true,
+                watchSlidesProgress: true,
+                breakpoints: {
+                  640: {
+                    slidesPerView: 5,
+                  },
+                  1024: {
+                    slidesPerView: 6,
+                  }
+                }
+              });
+              
+              // Related products swiper
+              new Swiper('.related-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                navigation: {
+                  nextEl: '.swiper-button-next',
+                  prevEl: '.swiper-button-prev',
+                },
+                breakpoints: {
+                  640: {
+                    slidesPerView: 2,
+                  },
+                  1024: {
+                    slidesPerView: 3,
+                  },
+                  1280: {
+                    slidesPerView: 4,
+                  }
+                }
+              });
+            }
+          },
+          
+          initTooltips() {
+            if (typeof tippy !== 'undefined') {
+              tippy('[data-tippy-content]', {
+                theme: 'dark',
+                placement: 'top'
+              });
+            }
+          },
+          
+          openLightbox() {
+            // Simple lightbox implementation
+            const img = document.querySelector('.gallery-container img');
+            if (img) {
+              const lightbox = document.createElement('div');
+              lightbox.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm';
+              lightbox.innerHTML = `
+                <div class="relative max-w-4xl max-h-full p-4">
+                  <img src="${img.src}" alt="${img.alt}" class="max-w-full max-h-full object-contain rounded-lg">
+                  <button class="absolute top-4 right-4 p-2 bg-black/50 rounded-full hover:bg-black/70 transition-colors" onclick="this.parentElement.parentElement.remove()">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                  </button>
+                </div>
+              `;
+              document.body.appendChild(lightbox);
+              
+              // Close on click outside
+              lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                  lightbox.remove();
+                }
+              });
+              
+              // Close on escape key
+              const handleEscape = (e) => {
+                if (e.key === 'Escape') {
+                  lightbox.remove();
+                  document.removeEventListener('keydown', handleEscape);
+                }
+              };
+              document.addEventListener('keydown', handleEscape);
+            }
+          },
+          
+          copyField(text) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast('Đã sao chép!', 'success');
+            }).catch(() => {
+              showToast('Không thể sao chép', 'error');
+            });
+          },
+          
+          get filteredQA() {
+            if (this.qaFilter === 'unanswered') {
+              return this.qaList.filter(qa => !qa.answer);
+            }
+            return this.qaList;
+          },
+          
+          get sortedReviews() {
+            return [...this.reviewList].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          },
+          
+          submitReview() {
+            if (this.reviewForm.rating === 0) {
+              showToast('Vui lòng chọn đánh giá', 'error');
+              return;
+            }
+            
+            if (this.reviewForm.content.length < 100) {
+              showToast('Nội dung đánh giá phải có ít nhất 100 ký tự', 'error');
+              return;
+            }
+            
+            const newReview = {
+              id: Date.now(),
+              author: 'Bạn',
+              rating: this.reviewForm.rating,
+              content: this.reviewForm.content,
+              createdAt: new Date().toISOString().split('T')[0]
+            };
+            
+            this.reviewList.unshift(newReview);
+            this.reviewForm = { rating: 0, content: '' };
+            
+            showToast('Cảm ơn bạn đã đánh giá!', 'success');
+          },
+          
+          formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('vi-VN');
+          },
+          
+          formatPrice(price) {
+            return new Intl.NumberFormat('vi-VN').format(price) + '₫';
+          }
+        }));
+        
+        Alpine.data('relatedProducts', () => ({
+          relatedProducts: [
+            {
+              id: 'valo-diamond',
+              name: 'Valorant Diamond Account',
+              price: 1800000,
+              oldPrice: 2200000,
+              rating: 4.8,
+              sold: 156,
+              image: '../assets/img/cat-riot.jpg'
+            },
+            {
+              id: 'valo-platinum',
+              name: 'Valorant Platinum Account',
+              price: 1200000,
+              rating: 4.6,
+              sold: 89,
+              image: '../assets/img/cat-riot.jpg'
+            },
+            {
+              id: 'valo-gold',
+              name: 'Valorant Gold Account',
+              price: 800000,
+              rating: 4.4,
+              sold: 234,
+              image: '../assets/img/cat-riot.jpg'
+            }
+          ],
+          
+          init() {
+            // Initialize related products
+          },
+          
+          addToCart(product) {
+            // Add to cart functionality
+            const cartItem = {
+              id: product.id,
+              name: product.name,
+              price: product.price,
+              image: product.image,
+              quantity: 1
+            };
+            
+            if (window.addToCart) {
+              window.addToCart(cartItem);
+            } else {
+              showToast('Đã thêm vào giỏ hàng!', 'success');
+            }
+          },
+          
+          formatPrice(price) {
+            return new Intl.NumberFormat('vi-VN').format(price) + '₫';
+          }
+        }));
+        
+        Alpine.data('accountDelivery', () => ({
+          show: false,
+          reveal: {
+            show: false,
+            left: 0
+          },
+          accountInfo: {
+            username: 'valorant_user_123',
+            password: 'SecurePass123!',
+            email: 'demo@valorant.com'
+          },
+          
+          init() {
+            // Listen for show delivery event
+            this.$el.addEventListener('show-delivery', () => {
+              this.show = true;
+            });
+          },
+          
+          close() {
+            this.show = false;
+            this.reveal.show = false;
+          },
+          
+          revealOnce() {
+            if (this.reveal.show) return;
+            
+            this.reveal.show = true;
+            this.reveal.left = 30;
+            
+            const countdown = setInterval(() => {
+              this.reveal.left--;
+              if (this.reveal.left <= 0) {
+                this.reveal.show = false;
+                clearInterval(countdown);
+              }
+            }, 1000);
+          },
+          
+          copyField(text) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast('Đã sao chép!', 'success');
+            }).catch(() => {
+              showToast('Không thể sao chép', 'error');
+            });
+          },
+          
+          copyAll() {
+            const allInfo = `Username: ${this.accountInfo.username}\nPassword: ${this.accountInfo.password}\nEmail: ${this.accountInfo.email}`;
+            navigator.clipboard.writeText(allInfo).then(() => {
+              showToast('Đã sao chép tất cả thông tin!', 'success');
+            }).catch(() => {
+              showToast('Không thể sao chép', 'error');
+            });
+          }
+        }));
+      }
+      
+      // Initialize product page
+      const productPage = document.querySelector('[data-page="product"]');
+      if (productPage) {
+        // Add Alpine.js data attributes
+        productPage.setAttribute('x-data', 'productPage()');
+        productPage.setAttribute('x-init', 'init()');
+        
+        // Add tab content classes
+        const tabContents = productPage.querySelectorAll('.tab-content');
+        tabContents.forEach((content, index) => {
+          if (index === 0) {
+            content.classList.remove('hidden');
+          } else {
+            content.classList.add('hidden');
+          }
+        });
+        
+        // Initialize add to cart functionality
+        const addToCartBtn = productPage.querySelector('[data-add-to-cart]');
+        if (addToCartBtn) {
+          addToCartBtn.addEventListener('click', () => {
+            const productId = addToCartBtn.getAttribute('data-add-to-cart');
+            const productName = addToCartBtn.getAttribute('data-name');
+            const productPrice = addToCartBtn.getAttribute('data-price');
+            const productImage = addToCartBtn.getAttribute('data-image');
+            
+            const cartItem = {
+              id: productId,
+              name: productName,
+              price: parseInt(productPrice),
+              image: productImage,
+              quantity: 1
+            };
+            
+            if (window.addToCart) {
+              window.addToCart(cartItem);
+            } else {
+              showToast('Đã thêm vào giỏ hàng!', 'success');
+            }
+          });
+        }
+        
+        // Initialize character counter for Q&A
+        const qaBody = productPage.querySelector('#qa-body');
+        if (qaBody) {
+          const counter = productPage.querySelector('#qa-body').nextElementSibling;
+          qaBody.addEventListener('input', () => {
+            if (counter) {
+              counter.textContent = `${qaBody.value.length}/300`;
+            }
+          });
+        }
+        
+        // Initialize character counter for review
+        const reviewContent = productPage.querySelector('#review-content');
+        if (reviewContent) {
+          const counter = productPage.querySelector('#review-content').nextElementSibling;
+          reviewContent.addEventListener('input', () => {
+            if (counter) {
+              counter.textContent = `${reviewContent.value.length}/300`;
+            }
+          });
+        }
+      }
+    });
+  };
+
+  // Category Page Functionality
+  window.categoryPage = function() {
+    return {
+      // State
+      searchQuery: '',
+      activeCategory: 'steam',
+      activeFilters: [],
+      sortBy: 'newest',
+      mobileFilterOpen: false,
+      filteredProducts: [],
+      
+      // Sample products data
+      products: [
+        {
+          id: 'steam-001',
+          name: 'Steam Prime — CS2 Master Guardian',
+          price: 189000,
+          originalPrice: 250000,
+          rating: 4.9,
+          sold: 1287,
+          category: 'steam',
+          tags: ['hot', 'verified'],
+          image: '../assets/img/pro-steam-cs.jpg',
+          href: 'product-steam-001.html'
+        },
+        {
+          id: 'valo-elite',
+          name: 'Valorant — Radiant | 67 Skin Bundle',
+          price: 2590000,
+          originalPrice: 3200000,
+          rating: 5.0,
+          sold: 322,
+          category: 'riot',
+          tags: ['verified', 'sale'],
+          image: '../assets/img/pro-valorant.jpg',
+          href: 'product-valo-elite.html'
+        },
+        {
+          id: 'genshin-005',
+          name: 'Genshin AR58 | 5★ Diluc, Raiden, Nahida',
+          price: 990000,
+          rating: 4.8,
+          sold: 875,
+          category: 'mobile',
+          tags: ['new', 'verified'],
+          image: '../assets/img/pro-genshin.jpg',
+          href: 'product-genshin-005.html'
+        },
+        {
+          id: 'lol-legend',
+          name: 'LMHT — Kim Cương II | 120 Trang Phục',
+          price: 349000,
+          rating: 4.7,
+          sold: 1899,
+          category: 'riot',
+          tags: ['hot', 'verified'],
+          image: '../assets/img/pro-lol.jpg',
+          href: 'product-lol-legend.html'
+        },
+        {
+          id: 'pubg-elite',
+          name: 'PUBG Mobile — Conqueror | 50 Skin',
+          price: 450000,
+          rating: 4.6,
+          sold: 654,
+          category: 'mobile',
+          tags: ['verified'],
+          image: '../assets/img/pro-pubg.jpg',
+          href: 'product-pubg-elite.html'
+        },
+        {
+          id: 'fortnite-pro',
+          name: 'Fortnite — 200+ Skins | V-Bucks',
+          price: 320000,
+          rating: 4.5,
+          sold: 432,
+          category: 'steam',
+          tags: ['new'],
+          image: '../assets/img/pro-fortnite.jpg',
+          href: 'product-fortnite-pro.html'
+        }
+      ],
+      
+      init() {
+        this.filteredProducts = [...this.products];
+        this.applyFilters();
+      },
+      
+      // Search functionality
+      handleSearch() {
+        this.applyFilters();
+      },
+      
+      clearSearch() {
+        this.searchQuery = '';
+        this.applyFilters();
+      },
+      
+      // Category functionality
+      setActiveCategory(category) {
+        this.activeCategory = category;
+        this.applyFilters();
+      },
+      
+      // Filter functionality
+      applyQuickFilter(filter) {
+        if (this.activeFilters.includes(filter)) {
+          this.activeFilters = this.activeFilters.filter(f => f !== filter);
+        } else {
+          this.activeFilters.push(filter);
+        }
+        this.applyFilters();
+      },
+      
+      removeFilter(filter) {
+        this.activeFilters = this.activeFilters.filter(f => f !== filter);
+        this.applyFilters();
+      },
+      
+      clearAllFilters() {
+        this.activeFilters = [];
+        this.applyFilters();
+      },
+      
+      getFilterLabel(filter) {
+        const labels = {
+          'hot': '🔥 Hot',
+          'verified': '✅ Đã xác minh',
+          'sale': '🏷️ Sale',
+          'new': '🆕 Mới nhất'
+        };
+        return labels[filter] || filter;
+      },
+      
+      // Apply all filters
+      applyFilters() {
+        let filtered = [...this.products];
+        
+        // Search filter
+        if (this.searchQuery) {
+          const query = this.searchQuery.toLowerCase();
+          filtered = filtered.filter(product => 
+            product.name.toLowerCase().includes(query)
+          );
+        }
+        
+        // Category filter
+        if (this.activeCategory !== 'all') {
+          filtered = filtered.filter(product => 
+            product.category === this.activeCategory
+          );
+        }
+        
+        // Tag filters
+        if (this.activeFilters.length > 0) {
+          filtered = filtered.filter(product => 
+            this.activeFilters.some(filter => product.tags.includes(filter))
+          );
+        }
+        
+        this.filteredProducts = filtered;
+      },
+      
+      // Sorting functionality
+      applySorting() {
+        const sorted = [...this.filteredProducts];
+        
+        switch (this.sortBy) {
+          case 'newest':
+            // Keep original order (newest first)
+            break;
+          case 'best':
+            sorted.sort((a, b) => b.sold - a.sold);
+            break;
+          case 'price_asc':
+            sorted.sort((a, b) => a.price - b.price);
+            break;
+          case 'price_desc':
+            sorted.sort((a, b) => b.price - a.price);
+            break;
+          case 'rating':
+            sorted.sort((a, b) => b.rating - a.rating);
+            break;
+        }
+        
+        this.filteredProducts = sorted;
+      },
+      
+      // Mobile filter
+      openMobileFilter() {
+        this.mobileFilterOpen = true;
+        document.body.style.overflow = 'hidden';
+      },
+      
+      closeMobileFilter() {
+        this.mobileFilterOpen = false;
+        document.body.style.overflow = '';
+      },
+      
+      // Format price
+      formatPrice(price) {
+        return new Intl.NumberFormat('vi-VN', {
+          style: 'currency',
+          currency: 'VND'
+        }).format(price);
+      }
+    }
+  };
+
+  // Profile Page Functionality
+  window.initProfilePage = function() {
+    console.log('Initializing profile page...');
+    
+    // Profile data
+    const profileData = {
+      displayName: 'Game Vip',
+      email: 'vip@darkmarket.gg',
+      phone: '0987 123 456',
+      securityMethod: 'otp-email',
+      devices: [
+        {
+          id: 1,
+          name: 'Chrome — Windows 11',
+          location: 'Hà Nội, Việt Nam',
+          lastSeen: '2 giờ trước',
+          type: 'desktop',
+          icon: 'monitor',
+          color: 'blue'
+        },
+        {
+          id: 2,
+          name: 'Safari — iOS 17',
+          location: 'TP.HCM, Việt Nam',
+          lastSeen: '1 ngày trước',
+          type: 'mobile',
+          icon: 'smartphone',
+          color: 'green'
+        }
+      ]
+    };
+
+    // Navigation functionality - removed as nav items now link to other pages
+
+    // Form validation and submission
+    function initFormHandling() {
+      const form = document.getElementById('profile-form');
+      const saveBtn = document.getElementById('save-profile-btn');
+      const saveText = document.getElementById('save-text');
+      const saveLoading = document.getElementById('save-loading');
+
+      if (!form || !saveBtn) return;
+
+      // Form validation
+      function validateForm() {
+        const displayName = document.getElementById('display-name');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        
+        let isValid = true;
+
+        // Validate display name
+        if (displayName.value.trim().length < 2) {
+          showFieldError('name-error', 'Tên hiển thị phải có ít nhất 2 ký tự');
+          isValid = false;
+        } else {
+          hideFieldError('name-error');
+        }
+
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value)) {
+          showFieldError('email-error', 'Email không hợp lệ');
+          isValid = false;
+        } else {
+          hideFieldError('email-error');
+        }
+
+        // Validate phone
+        const phoneRegex = /^[0-9\s]{10,15}$/;
+        if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
+          showFieldError('phone-error', 'Số điện thoại không hợp lệ');
+          isValid = false;
+        } else {
+          hideFieldError('phone-error');
+        }
+
+        return isValid;
+      }
+
+      function showFieldError(errorId, message) {
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        }
+      }
+
+      function hideFieldError(errorId) {
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) {
+          errorEl.classList.add('hidden');
+        }
+      }
+
+      // Save button click handler
+      saveBtn.addEventListener('click', async () => {
+        if (!validateForm()) {
+          showToast('Vui lòng kiểm tra lại thông tin', 'error');
+          return;
+        }
+
+        // Show loading state
+        saveText.classList.add('hidden');
+        saveLoading.classList.remove('hidden');
+        saveBtn.disabled = true;
+
+        try {
+          // Simulate API call
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          
+          // Update profile data
+          const formData = new FormData(form);
+          profileData.displayName = formData.get('displayName');
+          profileData.email = formData.get('email');
+          profileData.phone = formData.get('phone');
+          profileData.securityMethod = formData.get('securityMethod');
+
+          showToast('Đã lưu thay đổi hồ sơ thành công', 'success');
+        } catch (error) {
+          showToast('Có lỗi xảy ra khi lưu hồ sơ', 'error');
+        } finally {
+          // Hide loading state
+          saveText.classList.remove('hidden');
+          saveLoading.classList.add('hidden');
+          saveBtn.disabled = false;
+        }
+      });
+
+      // Real-time validation
+      const inputs = form.querySelectorAll('input, select');
+      inputs.forEach(input => {
+        input.addEventListener('blur', validateForm);
+        input.addEventListener('input', () => {
+          // Clear error on input
+          const errorId = input.id + '-error';
+          hideFieldError(errorId);
+        });
+      });
+    }
+
+    // Device management
+    function initDeviceManagement() {
+      const devicesList = document.getElementById('devices-list');
+      const logoutAllBtn = document.getElementById('logout-all-btn');
+      const logoutAllText = document.getElementById('logout-all-text');
+      const logoutAllLoading = document.getElementById('logout-all-loading');
+
+      if (!devicesList) return;
+
+      // Remove device functionality
+      devicesList.addEventListener('click', async (e) => {
+        if (e.target.classList.contains('remove-device-btn')) {
+          const deviceId = e.target.getAttribute('data-device-id');
+          const deviceItem = e.target.closest('.device-item');
+          
+          if (confirm('Bạn có chắc chắn muốn xóa thiết bị này khỏi danh sách tin cậy?')) {
+            try {
+              // Show loading state
+              e.target.textContent = 'Đang xóa...';
+              e.target.disabled = true;
+
+              // Simulate API call
+              await new Promise(resolve => setTimeout(resolve, 1000));
+
+              // Remove device from DOM
+              deviceItem.remove();
+
+              // Update profile data
+              profileData.devices = profileData.devices.filter(d => d.id != deviceId);
+
+              showToast('Đã xóa thiết bị khỏi danh sách tin cậy', 'info');
+            } catch (error) {
+              showToast('Có lỗi xảy ra khi xóa thiết bị', 'error');
+              e.target.textContent = 'Xóa';
+              e.target.disabled = false;
+            }
+          }
+        }
+      });
+
+      // Logout all devices
+      if (logoutAllBtn) {
+        logoutAllBtn.addEventListener('click', async () => {
+          if (confirm('Bạn có chắc chắn muốn đăng xuất tất cả thiết bị?')) {
+            try {
+              // Show loading state
+              logoutAllText.classList.add('hidden');
+              logoutAllLoading.classList.remove('hidden');
+              logoutAllBtn.disabled = true;
+
+              // Simulate API call
+              await new Promise(resolve => setTimeout(resolve, 2000));
+
+              // Clear devices list
+              devicesList.innerHTML = '<div class="text-center text-brand-gray py-8">Không có thiết bị nào</div>';
+
+              showToast('Đã đăng xuất tất cả thiết bị', 'warning');
+            } catch (error) {
+              showToast('Có lỗi xảy ra khi đăng xuất thiết bị', 'error');
+            } finally {
+              // Hide loading state
+              logoutAllText.classList.remove('hidden');
+              logoutAllLoading.classList.add('hidden');
+              logoutAllBtn.disabled = false;
+            }
+          }
+        });
+      }
+    }
+
+    // Phone number masking
+    function initPhoneMasking() {
+      const phoneInput = document.getElementById('phone');
+      if (phoneInput && typeof IMask !== 'undefined') {
+        const phoneMask = new IMask(phoneInput, {
+          mask: '0000 000 000',
+          lazy: false,
+          placeholderChar: '_'
+        });
+      }
+    }
+
+    // Initialize all functionality
+    initFormHandling();
+    initDeviceManagement();
+    initPhoneMasking();
+
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    console.log('Profile page initialized successfully');
+  };
+
+  // Success Page Functionality
+  window.initSuccessPage = function() {
+    console.log('Initializing success page...');
+    
+    // Order data
+    const orderData = {
+      id: 'ORD-0001',
+      date: '21/03/2024 13:45',
+      items: 2,
+      total: 2939000,
+      paymentMethod: 'QR Code',
+      email: 'your@email.com',
+      appliedCoupon: {
+        code: 'WELCOME10',
+        discount: 100000
+      },
+      accountInfo: {
+        username: 'acc.user.demo',
+        password: 'P@ssw0rd!',
+        email: 'user@example.com'
+      }
+    };
+
+    // Initialize order display
+    function initOrderDisplay() {
+      // Update order details if needed
+      const orderIdEl = document.querySelector('.font-mono');
+      if (orderIdEl) {
+        orderIdEl.textContent = orderData.id;
+      }
+
+      // Show coupon if applied
+      if (orderData.appliedCoupon) {
+        const couponSection = document.getElementById('applied-coupon');
+        if (couponSection) {
+          couponSection.classList.remove('hidden');
+          document.getElementById('coupon-code').textContent = `Mã giảm giá: ${orderData.appliedCoupon.code}`;
+          document.getElementById('coupon-discount').textContent = `-${formatPrice(orderData.appliedCoupon.discount)}`;
+        }
+      }
+    }
+
+    // Account delivery modal functionality
+    function initAccountModal() {
+      const modal = document.getElementById('account-delivery-modal');
+      const getAccountBtn = document.getElementById('get-account-btn');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const revealBtn = document.getElementById('reveal-info-btn');
+      const copyAllBtn = document.getElementById('copy-all-btn');
+      const copyUsernameBtn = document.getElementById('copy-username-btn');
+      const copyPasswordBtn = document.getElementById('copy-password-btn');
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+
+      if (!modal || !getAccountBtn) return;
+
+      let isRevealed = false;
+      let canReveal = true;
+      let countdown = 30;
+
+      // Show modal
+      function showModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('modal-enter');
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Hide modal
+      function hideModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('modal-enter');
+        document.body.style.overflow = '';
+      }
+
+      // Reveal account info once
+      function revealOnce() {
+        if (!canReveal) return;
+
+        isRevealed = true;
+        canReveal = false;
+
+        // Show actual account info
+        document.getElementById('account-username').value = orderData.accountInfo.username;
+        document.getElementById('account-password').value = orderData.accountInfo.password;
+        document.getElementById('account-email').value = orderData.accountInfo.email;
+
+        // Update button text
+        document.getElementById('reveal-text').classList.add('hidden');
+        document.getElementById('countdown-text').classList.remove('hidden');
+
+        // Start countdown
+        const countdownTimer = setInterval(() => {
+          countdown--;
+          document.getElementById('countdown-timer').textContent = countdown;
+
+          if (countdown <= 0) {
+            clearInterval(countdownTimer);
+            canReveal = true;
+            isRevealed = false;
+            countdown = 30;
+
+            // Reset button
+            document.getElementById('reveal-text').classList.remove('hidden');
+            document.getElementById('countdown-text').classList.add('hidden');
+
+            // Hide account info
+            document.getElementById('account-username').value = '••••••••';
+            document.getElementById('account-password').value = '••••••••';
+            document.getElementById('account-email').value = '••••••••';
+          }
+        }, 1000);
+
+        showToast('Thông tin tài khoản đã được hiển thị', 'info');
+      }
+
+      // Copy to clipboard
+      async function copyToClipboard(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Đã sao chép ${label}`, 'success');
+        } catch (err) {
+          showToast('Không thể sao chép', 'error');
+        }
+      }
+
+      // Copy all account info
+      function copyAll() {
+        const info = `Tên đăng nhập: ${orderData.accountInfo.username}\nMật khẩu: ${orderData.accountInfo.password}\nEmail: ${orderData.accountInfo.email}`;
+        copyToClipboard(info, 'thông tin tài khoản');
+      }
+
+      // Event listeners
+      getAccountBtn.addEventListener('click', () => {
+        showModal();
+        showToast('Đang tải thông tin tài khoản...', 'info');
+      });
+
+      closeBtn.addEventListener('click', hideModal);
+      
+      // Close modal when clicking outside
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          hideModal();
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          hideModal();
+        }
+      });
+
+      revealBtn.addEventListener('click', revealOnce);
+      copyAllBtn.addEventListener('click', copyAll);
+      copyUsernameBtn.addEventListener('click', () => copyToClipboard(orderData.accountInfo.username, 'tên đăng nhập'));
+      copyPasswordBtn.addEventListener('click', () => copyToClipboard(orderData.accountInfo.password, 'mật khẩu'));
+      copyEmailBtn.addEventListener('click', () => copyToClipboard(orderData.accountInfo.email, 'email'));
+    }
+
+    // Print invoice functionality
+    function initPrintInvoice() {
+      const printBtn = document.getElementById('print-invoice-btn');
+      
+      if (!printBtn) return;
+
+      printBtn.addEventListener('click', () => {
+        // Create print content
+        const printContent = `
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Hóa đơn - ${orderData.id}</title>
+            <style>
+              body { font-family: Arial, sans-serif; margin: 20px; }
+              .header { text-align: center; margin-bottom: 30px; }
+              .order-details { border: 1px solid #ccc; padding: 20px; margin: 20px 0; }
+              .row { display: flex; justify-content: space-between; margin: 10px 0; }
+              .total { font-weight: bold; font-size: 18px; }
+            </style>
+          </head>
+          <body>
+            <div class="header">
+              <h1>DarkMarket.gg</h1>
+              <h2>Hóa đơn thanh toán</h2>
+            </div>
+            <div class="order-details">
+              <div class="row">
+                <span>Mã đơn hàng:</span>
+                <span>${orderData.id}</span>
+              </div>
+              <div class="row">
+                <span>Ngày:</span>
+                <span>${orderData.date}</span>
+              </div>
+              <div class="row">
+                <span>Số mặt hàng:</span>
+                <span>${orderData.items} sản phẩm</span>
+              </div>
+              <div class="row">
+                <span>Phương thức thanh toán:</span>
+                <span>${orderData.paymentMethod}</span>
+              </div>
+              <div class="row">
+                <span>Email:</span>
+                <span>${orderData.email}</span>
+              </div>
+              <div class="row total">
+                <span>Tổng cộng:</span>
+                <span>${formatPrice(orderData.total)}</span>
+              </div>
+            </div>
+            <p>Cảm ơn bạn đã mua hàng tại DarkMarket.gg</p>
+          </body>
+          </html>
+        `;
+
+        // Open print window
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(printContent);
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+        printWindow.close();
+
+        showToast('Đang mở cửa sổ in hóa đơn...', 'info');
+      });
+    }
+
+    // Format price helper
+    function formatPrice(price) {
+      return new Intl.NumberFormat('vi-VN', {
+        style: 'currency',
+        currency: 'VND'
+      }).format(price);
+    }
+
+    // Initialize all functionality
+    initOrderDisplay();
+    initAccountModal();
+    initPrintInvoice();
+
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Add success animation to icon
+    const successIcon = document.querySelector('.w-24.h-24');
+    if (successIcon) {
+      successIcon.classList.add('success-animation');
+    }
+
+    console.log('Success page initialized successfully');
+  };
+
+  // Support Page Functionality
+  window.initSupportPage = function() {
+    console.log('Initializing support page...');
+    
+    // FAQ Toggle functionality
+    function initFAQToggle() {
+      const faqToggles = document.querySelectorAll('.faq-toggle');
+      faqToggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          const faqItem = this.closest('.faq-item');
+          const content = faqItem.querySelector('.faq-content');
+          const icon = this.querySelector('i[data-lucide="chevron-down"]');
+          
+          // Toggle content visibility
+          content.classList.toggle('hidden');
+          
+          // Rotate icon
+          icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+          
+          // Announce to screen readers
+          const announcer = document.getElementById('support-announcer');
+          if (announcer) {
+            announcer.textContent = content.classList.contains('hidden') ? 'FAQ đã đóng' : 'FAQ đã mở';
+          }
+        });
+      });
+    }
+
+    // Support ticket form
+    function initSupportTicketForm() {
+      const supportTicketForm = document.getElementById('support-ticket-form');
+      if (supportTicketForm) {
+        supportTicketForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const category = document.getElementById('ticket-category').value;
+          const email = document.getElementById('ticket-email').value;
+          const subject = document.getElementById('ticket-subject').value;
+          const body = document.getElementById('ticket-body').value;
+          const agreement = document.getElementById('ticket-agreement').checked;
+          
+          // Validation
+          if (!email || !subject || !body || !agreement) {
+            showToast('Vui lòng điền đầy đủ thông tin và đồng ý với điều khoản', 'error');
+            return;
+          }
+          
+          if (body.length < 10) {
+            showToast('Mô tả vấn đề phải có ít nhất 10 ký tự', 'error');
+            return;
+          }
+          
+          // Mock ticket submission
+          showToast('Ticket hỗ trợ đã được gửi thành công! Chúng tôi sẽ phản hồi trong vòng 2-4 giờ.', 'success');
+          
+          // Reset form
+          this.reset();
+          
+          // Simulate ticket ID generation
+          setTimeout(() => {
+            showToast(`Ticket ID: #${Math.random().toString(36).substr(2, 8).toUpperCase()}`, 'info');
+          }, 1000);
+        });
+      }
+    }
+
+    // Quick help buttons
+    function initQuickHelpButtons() {
+      const quickHelpButtons = document.querySelectorAll('.rounded-2xl button');
+      quickHelpButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const buttonText = this.textContent.trim();
+          
+          switch(buttonText) {
+            case 'Bắt đầu chat':
+              showToast('Đang kết nối với nhân viên hỗ trợ...', 'info');
+              setTimeout(() => {
+                showToast('Chat đã được khởi tạo! Nhân viên sẽ phản hồi trong giây lát.', 'success');
+              }, 2000);
+              break;
+            case 'Tham gia':
+              showToast('Đang chuyển hướng đến Discord server...', 'info');
+              break;
+            case 'Gọi ngay':
+              showToast('Đang kết nối cuộc gọi...', 'info');
+              break;
+            case 'Gửi email':
+              showToast('Đang mở ứng dụng email...', 'info');
+              break;
+          }
+        });
+      });
+    }
+
+    // Live chat simulation
+    function initLiveChatSimulation() {
+      const liveChatStatus = document.querySelector('.animate-pulse');
+      if (liveChatStatus) {
+        // Simulate online status changes
+        setInterval(() => {
+          const isOnline = Math.random() > 0.1; // 90% chance online
+          liveChatStatus.className = `w-2 h-2 rounded-full ${isOnline ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`;
+          
+          const statusText = liveChatStatus.nextElementSibling;
+          if (statusText) {
+            statusText.textContent = isOnline ? 'Online' : 'Offline';
+            statusText.className = `text-xs ${isOnline ? 'text-green-400' : 'text-red-400'} font-medium`;
+          }
+        }, 30000); // Check every 30 seconds
+      }
+    }
+
+    // Interactive animations
+    function initInteractiveAnimations() {
+      const cards = document.querySelectorAll('.rounded-2xl, .rounded-3xl');
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-2px)';
+          this.style.transition = 'transform 0.2s ease';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+    }
+
+    // Initialize all components
+    initFAQToggle();
+    initSupportTicketForm();
+    initQuickHelpButtons();
+    initLiveChatSimulation();
+    initInteractiveAnimations();
+
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    console.log('Support page initialized successfully');
+  };
+
+  // Topup Page Functionality
+  window.initTopupPage = function() {
+    console.log('Initializing topup page...');
+    
+    // Mock wallet balance
+    function initWalletBalance() {
+      const walletBalance = document.getElementById('wallet-balance');
+      if (walletBalance) {
+        walletBalance.textContent = '1.250.000 ₫';
+      }
+    }
+
+    // Topup package selection
+    function initTopupPackages() {
+      const topupPackages = document.querySelectorAll('.topup-package');
+      topupPackages.forEach(package => {
+        package.addEventListener('click', function() {
+          // Remove active class from all packages
+          topupPackages.forEach(p => p.classList.remove('border-brand-red', 'bg-brand-red/20'));
+          
+          // Add active class to clicked package
+          this.classList.add('border-brand-red', 'bg-brand-red/20');
+          
+          // Set amount in custom form
+          const amount = this.dataset.amount;
+          const customAmountInput = document.getElementById('custom-amount');
+          if (customAmountInput) {
+            customAmountInput.value = amount;
+          }
+          
+          // Show toast
+          showToast(`Đã chọn gói nạp ${parseInt(amount).toLocaleString('vi-VN')} ₫`, 'info');
+        });
+      });
+    }
+
+    // Custom topup form
+    function initCustomTopupForm() {
+      const customTopupForm = document.getElementById('custom-topup-form');
+      if (customTopupForm) {
+        customTopupForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const amount = document.getElementById('custom-amount').value;
+          const paymentMethod = document.getElementById('payment-method').value;
+          
+          if (!amount || amount < 10000) {
+            showToast('Số tiền nạp tối thiểu là 10.000 ₫', 'error');
+            return;
+          }
+          
+          // Mock payment process
+          showToast(`Đang xử lý thanh toán ${parseInt(amount).toLocaleString('vi-VN')} ₫ qua ${paymentMethod}...`, 'info');
+          
+          // Simulate payment success after 2 seconds
+          setTimeout(() => {
+            showToast('Thanh toán thành công! Số dư đã được cập nhật.', 'success');
+            
+            // Update wallet balance
+            const walletBalance = document.getElementById('wallet-balance');
+            if (walletBalance) {
+              const currentBalance = parseInt(walletBalance.textContent.replace(/[^\d]/g, ''));
+              const newBalance = currentBalance + parseInt(amount);
+              walletBalance.textContent = newBalance.toLocaleString('vi-VN') + ' ₫';
+            }
+          }, 2000);
+        });
+      }
+    }
+
+    // Giftcode form
+    function initGiftcodeForm() {
+      const giftcodeForm = document.getElementById('giftcode-form');
+      if (giftcodeForm) {
+        giftcodeForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const giftcode = document.getElementById('giftcode-input').value.trim();
+          
+          if (!giftcode) {
+            showToast('Vui lòng nhập giftcode', 'error');
+            return;
+          }
+          
+          // Mock giftcode validation
+          const validGiftcodes = ['WELCOME2024', 'NEWUSER', 'GAMER2024', 'BONUS50K'];
+          
+          if (validGiftcodes.includes(giftcode.toUpperCase())) {
+            showToast(`Giftcode "${giftcode}" hợp lệ! Đã cộng 50.000 ₫ vào ví.`, 'success');
+            
+            // Update wallet balance
+            const walletBalance = document.getElementById('wallet-balance');
+            if (walletBalance) {
+              const currentBalance = parseInt(walletBalance.textContent.replace(/[^\d]/g, ''));
+              const newBalance = currentBalance + 50000;
+              walletBalance.textContent = newBalance.toLocaleString('vi-VN') + ' ₫';
+            }
+            
+            // Clear input
+            document.getElementById('giftcode-input').value = '';
+          } else {
+            showToast('Giftcode không hợp lệ hoặc đã hết hạn', 'error');
+          }
+        });
+      }
+    }
+
+    // Initialize all components
+    initWalletBalance();
+    initTopupPackages();
+    initCustomTopupForm();
+    initGiftcodeForm();
+
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    console.log('Topup page initialized successfully');
+  };
+
+  // Orders Page Functionality
+  window.initOrdersPage = function() {
+    console.log('Initializing orders page...');
+    
+    // Mock orders data
+    const ordersData = [
+      {
+        id: 'ORD-001',
+        product: 'Steam Prime Account',
+        price: 189000,
+        status: 'completed',
+        date: '2024-01-15',
+        paymentMethod: 'MoMo'
+      },
+      {
+        id: 'ORD-002', 
+        product: 'Valorant Elite Account',
+        price: 299000,
+        status: 'processing',
+        date: '2024-01-14',
+        paymentMethod: 'ZaloPay'
+      },
+      {
+        id: 'ORD-003',
+        product: 'Genshin Impact Account',
+        price: 450000,
+        status: 'pending',
+        date: '2024-01-13',
+        paymentMethod: 'Banking'
+      }
+    ];
+
+    // Initialize orders display
+    function initOrdersDisplay() {
+      const ordersContainer = document.getElementById('orders-list');
+      if (!ordersContainer) return;
+
+      ordersContainer.innerHTML = ordersData.map(order => `
+        <div class="order-item rounded-xl border border-white/10 bg-brand-bg/50 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-semibold">${order.product}</h3>
+              <p class="text-sm text-brand-gray">Mã đơn: ${order.id}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-bold text-brand-red">${order.price.toLocaleString('vi-VN')} ₫</p>
+              <span class="px-2 py-1 rounded-full text-xs ${
+                order.status === 'completed' ? 'bg-green-500/20 text-green-400' :
+                order.status === 'processing' ? 'bg-blue-500/20 text-blue-400' :
+                'bg-yellow-500/20 text-yellow-400'
+              }">
+                ${order.status === 'completed' ? 'Hoàn thành' :
+                  order.status === 'processing' ? 'Đang xử lý' : 'Chờ thanh toán'}
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-sm text-brand-gray">
+            <span>${order.date}</span>
+            <span>${order.paymentMethod}</span>
+          </div>
+          ${order.status === 'completed' ? `
+            <div class="mt-3 pt-3 border-t border-white/10">
+              <button class="w-full px-4 py-2 rounded-xl bg-brand-red/10 text-brand-red hover:bg-brand-red/20 transition-colors">
+                Nhận tài khoản
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Initialize search functionality
+    function initSearchFunctionality() {
+      const searchInput = document.querySelector('input[placeholder*="Tìm theo mã đơn"]');
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          const searchTerm = this.value.toLowerCase();
+          const orderItems = document.querySelectorAll('.order-item');
+          
+          orderItems.forEach(item => {
+            const orderText = item.textContent.toLowerCase();
+            item.style.display = orderText.includes(searchTerm) ? 'block' : 'none';
+          });
+        });
+      }
+    }
+
+    // Initialize status filter
+    function initStatusFilter() {
+      const statusSelect = document.querySelector('select');
+      if (statusSelect) {
+        statusSelect.addEventListener('change', function() {
+          const selectedStatus = this.value;
+          const orderItems = document.querySelectorAll('.order-item');
+          
+          orderItems.forEach(item => {
+            if (selectedStatus === 'all') {
+              item.style.display = 'block';
+            } else {
+              const statusText = item.querySelector('.text-xs').textContent.toLowerCase();
+              const statusMap = {
+                'paid': 'hoàn thành',
+                'processing': 'đang xử lý', 
+                'pending': 'chờ thanh toán'
+              };
+              
+              item.style.display = statusText.includes(statusMap[selectedStatus] || '') ? 'block' : 'none';
+            }
+          });
+        });
+      }
+    }
+
+    // Initialize all components
+    initOrdersDisplay();
+    initSearchFunctionality();
+    initStatusFilter();
+
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    console.log('Orders page initialized successfully');
+  };
+
+  // Checkout Page Functionality
+  window.initCheckoutPage = function() {
+    console.log('Initializing checkout page...');
+    
+    // Initialize checkout form validation
+    function initCheckoutForm() {
+      const checkoutForm = document.getElementById('checkout-form');
+      if (checkoutForm) {
+        checkoutForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const email = document.getElementById('checkout-email').value;
+          const phone = document.getElementById('checkout-phone').value;
+          const paymentMethod = document.querySelector('input[name="payment"]:checked');
+          
+          if (!email || !phone || !paymentMethod) {
+            showToast('Vui lòng điền đầy đủ thông tin', 'error');
+            return;
+          }
+          
+          showToast('Đang xử lý thanh toán...', 'info');
+          
+          setTimeout(() => {
+            showToast('Thanh toán thành công! Đang chuyển hướng...', 'success');
+            setTimeout(() => {
+              window.location.href = 'success.html';
+            }, 1500);
+          }, 2000);
+        });
+      }
+    }
+
+    // Initialize payment method selection
+    function initPaymentMethods() {
+      const paymentRadios = document.querySelectorAll('input[name="payment"]');
+      paymentRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+          // Remove active class from all payment cards
+          document.querySelectorAll('.payment-card').forEach(card => {
+            card.classList.remove('border-brand-red', 'bg-brand-red/10');
+          });
+          
+          // Add active class to selected payment card
+          const card = this.closest('.payment-card');
+          if (card) {
+            card.classList.add('border-brand-red', 'bg-brand-red/10');
+          }
+        });
+      });
+    }
+
+    // Initialize all components
+    initCheckoutForm();
+    initPaymentMethods();
+
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    console.log('Checkout page initialized successfully');
+  };
+
 })();

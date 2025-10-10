@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh mục tài khoản — DarkMarket.gg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tippy.js@6/themes/dark.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <link rel="stylesheet" href="../assets/css/custom.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { bg:'#0A0A0B', surface:'#1C1C1E', red:'#FF2D2D', redDark:'#D61F1F', white:'#F5F5F5', gray:'#A3A3A3' }
+        },
+        boxShadow: { glow:'0 0 24px rgba(255,45,45,.25)' },
+        borderRadius: { '2xl':'1rem','3xl':'1.25rem' }
+      }
+    }
+  }
+  </script>
+</head>
+<body class="bg-brand-bg text-brand-white" data-page="catalog" x-data="categoryPage()" x-init="init()">
+  <div data-component="header"></div>
+  <main class="max-w-[1280px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <div data-component="breadcrumbs" data-trail='[{"href":"catalog.html","label":"Danh mục"}]'></div>
+    
+    <!-- Search Bar -->
+    <div class="mb-6">
+      <div class="relative max-w-3xl mx-auto">
+        <input 
+          type="text" 
+          x-model="searchQuery"
+          @input="handleSearch"
+          placeholder="Tìm kiếm sản phẩm..."
+          class="w-full px-4 py-3 pl-10 pr-4 bg-brand-surface border border-white/10 rounded-2xl text-white placeholder-brand-gray focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent"
+          aria-label="Tìm kiếm sản phẩm"
+        />
+        <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-brand-gray"></i>
+        <button 
+          x-show="searchQuery"
+          @click="clearSearch"
+          class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-brand-gray hover:text-brand-red"
+          aria-label="Xóa tìm kiếm"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Browser (Two-pane) -->
+    <div class="grid lg:grid-cols-[280px_1fr] gap-6 mb-6">
+      <aside class="hidden lg:block">
+        <div class="rounded-2xl border border-white/10 bg-brand-surface p-4 space-y-2 sticky top-24">
+          <button 
+            @click="setActiveCategory('steam')"
+            :class="activeCategory === 'steam' ? 'bg-brand-red text-white' : 'hover:bg-white/5 text-brand-white'"
+            class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-colors"
+          >
+            <span>Steam Game</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+          </button>
+          <button 
+            @click="setActiveCategory('riot')"
+            :class="activeCategory === 'riot' ? 'bg-brand-red text-white' : 'hover:bg-white/5 text-brand-white'"
+            class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-colors"
+          >
+            <span>Riot Games</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+          </button>
+          <button 
+            @click="setActiveCategory('mobile')"
+            :class="activeCategory === 'mobile' ? 'bg-brand-red text-white' : 'hover:bg-white/5 text-brand-white'"
+            class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-colors"
+          >
+            <span>Mobile</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+          </button>
+        </div>
+      </aside>
+      <section class="rounded-2xl border border-white/10 bg-brand-surface p-4">
+        <h2 class="text-lg font-semibold mb-4">Danh mục</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          <a class="text-left rounded-xl border border-white/10 bg-black/30 hover:border-white/20 px-3 py-2 text-sm" href="#">DRAGON BALL: Spar...</a>
+          <a class="text-left rounded-xl border border-white/10 bg-black/30 hover:border-white/20 px-3 py-2 text-sm" href="#">Resident Evil 2</a>
+          <a class="text-left rounded-xl border border-white/10 bg-black/30 hover:border-white/20 px-3 py-2 text-sm" href="#">Forza Horizon 5</a>
+          <a class="text-left rounded-xl border border-white/10 bg-black/30 hover:border-white/20 px-3 py-2 text-sm" href="#">Dead by Daylight</a>
+          <a class="text-left rounded-xl border border-white/10 bg-black/30 hover:border-white/20 px-3 py-2 text-sm" href="#">EA Sports FC</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Quick Filter Buttons -->
+    <div class="mb-6">
+      <div class="flex flex-wrap gap-2 justify-center">
+        <button 
+          @click="applyQuickFilter('hot')"
+          :class="activeFilters.includes('hot') ? 'border-brand-red bg-brand-red/10 text-brand-red' : 'border-white/10 bg-black/30 hover:border-brand-red'"
+          class="px-4 py-2 rounded-xl text-sm transition-colors"
+        >
+          🔥 Hot
+        </button>
+        <button 
+          @click="applyQuickFilter('verified')"
+          :class="activeFilters.includes('verified') ? 'border-brand-red bg-brand-red/10 text-brand-red' : 'border-white/10 bg-black/30 hover:border-brand-red'"
+          class="px-4 py-2 rounded-xl text-sm transition-colors"
+        >
+          ✅ Đã xác minh
+        </button>
+        <button 
+          @click="applyQuickFilter('sale')"
+          :class="activeFilters.includes('sale') ? 'border-brand-red bg-brand-red/10 text-brand-red' : 'border-white/10 bg-black/30 hover:border-brand-red'"
+          class="px-4 py-2 rounded-xl text-sm transition-colors"
+        >
+          🏷️ Sale
+        </button>
+        <button 
+          @click="applyQuickFilter('new')"
+          :class="activeFilters.includes('new') ? 'border-brand-red bg-brand-red/10 text-brand-red' : 'border-white/10 bg-black/30 hover:border-brand-red'"
+          class="px-4 py-2 rounded-xl text-sm transition-colors"
+        >
+          🆕 Mới nhất
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Filter Button -->
+    <div class="lg:hidden mb-4">
+      <button 
+        @click="openMobileFilter()" 
+        class="flex items-center gap-2 px-4 py-2 rounded-2xl border border-white/10 bg-black/30 text-sm hover:border-brand-red transition"
+        aria-label="Mở bộ lọc"
+      >
+        <i data-lucide="filter" class="w-4 h-4"></i>
+        Bộ lọc
+        <span x-show="activeFilters.length > 0" class="px-2 py-0.5 rounded-full bg-brand-red text-xs" x-text="activeFilters.length"></span>
+      </button>
+    </div>
+
+    <div class="grid lg:grid-cols-[280px_1fr] gap-6">
+      <!-- Aside Filters (Desktop) -->
+      <aside class="hidden lg:block">
+        <div class="rounded-2xl border border-white/10 bg-brand-surface p-4 space-y-5 sticky top-24">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Bộ lọc</h2>
+            <button class="text-sm text-brand-gray hover:text-brand-red">Xoá tất cả</button>
+          </div>
+
+          <!-- Nền tảng -->
+          <div>
+            <button class="flex items-center justify-between w-full text-sm font-semibold text-white/90 py-2">
+              <span>Nền tảng</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="space-y-2 mt-3">
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>Steam</span>
+                </div>
+                <span class="text-xs text-brand-gray">2</span>
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>Riot</span>
+                </div>
+                <span class="text-xs text-brand-gray">2</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rank/Hạng -->
+          <div>
+            <button class="flex items-center justify-between w-full text-sm font-semibold text-white/90 py-2">
+              <span>Rank/Hạng</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="space-y-2 mt-3">
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>Kim Cương</span>
+                </div>
+                <span class="text-xs text-brand-gray">1</span>
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>Radiant</span>
+                </div>
+                <span class="text-xs text-brand-gray">1</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Khu vực -->
+          <div>
+            <button class="flex items-center justify-between w-full text-sm font-semibold text-white/90 py-2">
+              <span>Khu vực</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="space-y-2 mt-3">
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>VN</span>
+                </div>
+                <span class="text-xs text-brand-gray">3</span>
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>Asia</span>
+                </div>
+                <span class="text-xs text-brand-gray">2</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Khoảng giá -->
+          <div>
+            <button class="flex items-center justify-between w-full text-sm font-semibold text-white/90 py-2">
+              <span>Khoảng giá</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="space-y-3 mt-3">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <input type="number" placeholder="Từ" class="w-full bg-brand-bg border border-white/10 rounded-xl px-3 py-2 text-sm" min="0">
+                  <span class="text-brand-gray">-</span>
+                  <input type="number" placeholder="Đến" class="w-full bg-brand-bg border border-white/10 rounded-xl px-3 py-2 text-sm" min="0">
+                </div>
+                <div class="text-xs text-brand-gray text-center">0 ₫ - 10.000.000 ₫</div>
+              </div>
+              <input type="range" class="w-full accent-brand-red" min="0" step="10000">
+              <input type="range" class="w-full accent-brand-red" max="10000000" step="10000">
+            </div>
+          </div>
+
+          <!-- Tình trạng -->
+          <div>
+            <button class="flex items-center justify-between w-full text-sm font-semibold text-white/90 py-2">
+              <span>Tình trạng</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="space-y-2 mt-3">
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>Còn hàng</span>
+                </div>
+                <span class="text-xs text-brand-gray">5</span>
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="accent-brand-red">
+                  <span>Hết hàng</span>
+                </div>
+                <span class="text-xs text-brand-gray">1</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bảo hành -->
+          <div>
+            <button class="flex items-center justify-between w-full text-sm font-semibold text-white/90 py-2">
+              <span>Bảo hành</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="space-y-2 mt-3">
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="warranty" class="accent-brand-red">
+                  <span>7 ngày</span>
+                </div>
+                <span class="text-xs text-brand-gray">3</span>
+              </label>
+              <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="warranty" class="accent-brand-red">
+                  <span>30 ngày</span>
+                </div>
+                <span class="text-xs text-brand-gray">3</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Thẻ (Tags) -->
+          <div>
+            <button class="flex items-center justify-between w-full text-sm font-semibold text-white/90 py-2">
+              <span>Thẻ</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <div class="space-y-2 mt-3">
+              <div class="flex flex-wrap gap-2">
+                <button class="inline-flex items-center rounded-full border px-3 py-1.5 text-sm transition border-white/10 bg-black/30">Bảo hành 30 ngày</button>
+                <button class="inline-flex items-center rounded-full border px-3 py-1.5 text-sm transition border-white/10 bg-black/30">Đã xác minh</button>
+                <button class="inline-flex items-center rounded-full border px-3 py-1.5 text-sm transition border-white/10 bg-black/30">Hot</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10">
+            <button class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold">
+              Áp dụng bộ lọc
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="space-y-4">
+        <!-- Sort Bar -->
+        <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-black/30 p-2">
+          <div class="flex items-center gap-4">
+            <span class="text-sm text-brand-gray">Tìm thấy <span class="font-semibold text-brand-white" x-text="filteredProducts.length"></span> sản phẩm</span>
+            <div aria-live="polite" class="sr-only" x-text="`Đã tìm thấy ${filteredProducts.length} sản phẩm`"></div>
+          </div>
+          
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="sr-only">Sắp xếp</label>
+            <select 
+              id="sort-select" 
+              x-model="sortBy"
+              @change="applySorting"
+              class="rounded-xl bg-brand-surface border border-white/10 px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            >
+              <option value="newest">Mới nhất</option>
+              <option value="best">Bán chạy</option>
+              <option value="price_asc">Giá tăng dần</option>
+              <option value="price_desc">Giá giảm dần</option>
+              <option value="rating">Đánh giá cao</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex flex-wrap gap-2 my-3" x-show="activeFilters.length > 0">
+          <template x-for="filter in activeFilters" :key="filter">
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-red/10 border border-brand-red text-brand-red text-sm">
+              <span x-text="getFilterLabel(filter)"></span>
+              <button @click="removeFilter(filter)" class="ml-1 hover:text-brand-red-dark">
+                <i data-lucide="x" class="w-3 h-3"></i>
+              </button>
+            </span>
+          </template>
+          <button @click="clearAllFilters" class="text-sm text-brand-gray hover:text-brand-red">Xoá tất cả</button>
+        </div>
+
+        <!-- Product Grid (Dynamic) -->
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="catalog-grid">
+          <template x-for="product in filteredProducts" :key="product.id">
+            <article class="group rounded-2xl border border-white/10 bg-brand-surface p-3 shadow">
+              <a :href="product.href" class="aspect-[4/3] w-full overflow-hidden rounded-xl mb-3 block">
+                <img :src="product.image" :alt="product.name" class="w-full h-full object-cover" loading="lazy" decoding="async" width="360" height="270"/>
+              </a>
+              <div class="space-y-3">
+                <h3 class="font-semibold text-sm line-clamp-2">
+                  <a :href="product.href" class="hover:text-brand-red" x-text="product.name"></a>
+                </h3>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="text-brand-gray" x-text="product.rating"></span>
+                  <span class="text-brand-gray">•</span>
+                  <span class="text-brand-gray" x-text="`${product.sold} đã bán`"></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-lg font-bold text-brand-red" x-text="formatPrice(product.price)"></span>
+                    <span x-show="product.originalPrice" class="text-sm text-brand-gray line-through ml-2" x-text="formatPrice(product.originalPrice)"></span>
+                  </div>
+                  <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button 
+                      class="px-3 py-1 rounded-xl border border-white/10 text-xs" 
+                      :data-add-to-cart="product.id"
+                      :data-name="product.name"
+                      :data-price="product.price"
+                      :data-image="product.image"
+                    >
+                      Thêm giỏ
+                    </button>
+                    <a 
+                      class="px-3 py-1 rounded-xl bg-gradient-to-r from-brand-red to-brand-white text-black text-xs font-semibold" 
+                      :href="product.href"
+                    >
+                      Mua ngay
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </template>
+          
+          <!-- No results message -->
+          <div x-show="filteredProducts.length === 0" class="col-span-full text-center py-12">
+            <div class="text-brand-gray mb-4">
+              <i data-lucide="search" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+              <p class="text-lg font-medium">Không tìm thấy sản phẩm nào</p>
+              <p class="text-sm">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+            </div>
+            <button @click="clearAllFilters(); clearSearch()" class="px-4 py-2 rounded-xl bg-brand-red text-white hover:bg-brand-red-dark transition">
+              Xóa tất cả bộ lọc
+            </button>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="flex items-center justify-center gap-1 mt-6" aria-label="Phân trang">
+          <button 
+            disabled
+            class="h-10 w-10 rounded-lg border border-white/10 hover:border-white/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            aria-label="Trang trước"
+          >
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          
+          <button class="h-10 w-10 rounded-lg border flex items-center justify-center text-sm font-medium bg-brand-red text-white border-brand-red" aria-current="page" aria-label="Trang 1">1</button>
+          
+          <button 
+            disabled
+            class="h-10 w-10 rounded-lg border border-white/10 hover:border-white/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            aria-label="Trang sau"
+          >
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Mobile Filter Off-canvas -->
+    <div id="filters" class="fixed inset-0 z-50 lg:hidden" x-show="mobileFilterOpen" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+      <div class="fixed inset-0 bg-black/60" @click="closeMobileFilter"></div>
+      <div class="fixed left-0 top-0 h-full w-full max-w-[320px] bg-brand-surface border-r border-white/10 transform transition-transform duration-300" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full">
+        <div class="flex items-center justify-between p-4 border-b border-white/10">
+          <h3 id="mobile-filter-title" class="text-lg font-semibold">Bộ lọc</h3>
+          <button @click="closeMobileFilter" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center" aria-label="Đóng bộ lọc">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-4">
+          <!-- Mobile filter content (same as desktop) -->
+          <div class="space-y-5">
+            <!-- Nền tảng -->
+            <div>
+              <h4 class="text-sm font-semibold text-white/90 mb-3">Nền tảng</h4>
+              <div class="space-y-2">
+                <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-brand-red">
+                    <span>Steam</span>
+                  </div>
+                  <span class="text-xs text-brand-gray">2</span>
+                </label>
+                <label class="flex items-center justify-between py-1.5 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" class="accent-brand-red">
+                    <span>Riot</span>
+                  </div>
+                  <span class="text-xs text-brand-gray">2</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Khoảng giá -->
+            <div>
+              <h4 class="text-sm font-semibold text-white/90 mb-3">Khoảng giá</h4>
+              <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <input type="number" placeholder="Từ" class="w-full bg-brand-bg border border-white/10 rounded-xl px-3 py-2 text-sm" min="0">
+                  <span class="text-brand-gray">-</span>
+                  <input type="number" placeholder="Đến" class="w-full bg-brand-bg border border-white/10 rounded-xl px-3 py-2 text-sm" min="0">
+                </div>
+                <div class="text-xs text-brand-gray text-center">0 ₫ - 10.000.000 ₫</div>
+              </div>
+            </div>
+
+            <!-- Thẻ (Tags) -->
+            <div>
+              <h4 class="text-sm font-semibold text-white/90 mb-3">Thẻ</h4>
+              <div class="flex flex-wrap gap-2">
+                <button class="inline-flex items-center rounded-full border px-3 py-1.5 text-sm transition border-white/10 bg-black/30">Bảo hành 30 ngày</button>
+                <button class="inline-flex items-center rounded-full border px-3 py-1.5 text-sm transition border-white/10 bg-black/30">Đã xác minh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="p-4 border-t border-white/10 space-y-2">
+          <a href="#" class="block w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-white text-black text-sm font-semibold text-center">Áp dụng bộ lọc</a>
+          <a href="#" class="block w-full px-4 py-2 rounded-xl border border-white/10 text-sm hover:border-brand-red text-center">Xoá tất cả</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div data-component="footer"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script defer src="https://unpkg.com/@popperjs/core@2"></script>
+  <script defer src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/duration.js"></script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imask"></script>
+  
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/cart.js"></script>
+  <script defer src="../assets/js/forms.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+  
+  <script>
+    // Initialize category page functionality
+    if (window.categoryPage) {
+      window.categoryPage();
+    }
+  </script>
+</body>
+</html>
